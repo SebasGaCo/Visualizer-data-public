@@ -116,7 +116,7 @@ npm run dev     # servidor local en http://localhost:5173
 npm run build   # versión de producción en site/dist
 ```
 
-Para publicarlo en Cloudflare Pages: directorio raíz `site`, comando `npm run build`, carpeta de salida `dist` y Node 24.
+Se publica en Cloudflare Workers con archivos estáticos (configuración en `site/wrangler.jsonc`): directorio raíz `site`, comando de compilación `npm run build`, comando de despliegue `npx wrangler deploy` y variable `NODE_VERSION=24`.
 
 ## Créditos de datos
 
