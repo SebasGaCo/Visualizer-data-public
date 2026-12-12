@@ -1,0 +1,19 @@
+{
+  "name": "aserrio-chile-datos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pipeline de datos abiertos del sector aserrío chileno (INFOR): descarga, normalización y publicación en CSV/JSON.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "data:update": "node pipeline/run.ts",
+    "test": "node --test \"pipeline/**/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

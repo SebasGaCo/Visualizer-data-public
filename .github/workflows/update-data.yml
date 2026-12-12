@@ -1,0 +1,63 @@
+name: Actualizar datos
+
+on:
+  schedule:
+    # Día 5 de cada mes, 09:00 UTC. Los datos de INFOR se publican trimestral o anualmente.
+    - cron: '0 9 5 * *'
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Año desde el que se actualiza (vacío = descarga completa)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Descargar y normalizar datos
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # Incremental: los dos últimos años más el actual, por si la fuente corrige cifras recientes.
+            DESDE=$(( $(date -u +%Y) - 2 ))
+          else
+            DESDE="${{ github.event.inputs.desde }}"
+          fi
+          if [ -n "$DESDE" ]; then
+            npm run data:update -- --desde="$DESDE"
+          else
+            npm run data:update
+          fi
+
+      - name: Guardar cambios
+        run: |
+          if git diff --quiet -- data; then
+            echo "Sin cambios en los datos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "data: actualización automática $(date -u +%Y-%m-%d)"
+          git push

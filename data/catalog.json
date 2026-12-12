@@ -1,0 +1,432 @@
+{
+  "name": "Datos abiertos del sector aserrío en Chile",
+  "description": "Conjuntos de datos normalizados a partir de fuentes públicas (INFOR y mindicador.cl), listos para análisis y visualización.",
+  "datasets": [
+    {
+      "id": "aserrio_estructura",
+      "title": "Industria del aserrío por región, tipo y tamaño",
+      "description": "Producción de madera aserrada, consumo de trozos, capacidad instalada, empleo y número de aserraderos trabajando y paralizados, por año, región, tipo de aserradero y rango de producción.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Datos en Línea",
+        "url": "https://wef.infor.cl/index.php/consultas-en-linea"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "aserrio_estructura.csv",
+        "json": "aserrio_estructura.json"
+      },
+      "rows": 2353,
+      "coverage": {
+        "desde": "2006",
+        "hasta": "2025"
+      },
+      "columns": [
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año de referencia."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "tipo_aserradero",
+          "type": "string",
+          "description": "Tipo según movilidad: permanente, movil_tradicional o movil_portatil."
+        },
+        {
+          "name": "rango_produccion",
+          "type": "string",
+          "description": "Rango de producción anual según INFOR (m³)."
+        },
+        {
+          "name": "rango_min_m3",
+          "type": "integer",
+          "description": "Límite inferior del rango de producción.",
+          "unit": "m3"
+        },
+        {
+          "name": "rango_max_m3",
+          "type": "integer",
+          "description": "Límite superior del rango de producción (vacío si no tiene tope).",
+          "unit": "m3"
+        },
+        {
+          "name": "tamano",
+          "type": "string",
+          "description": "Tamaño derivado del rango: sin_produccion, pequeno (≤ 5.000 m³), mediano (≤ 50.000 m³) o grande."
+        },
+        {
+          "name": "produccion_m3",
+          "type": "number",
+          "description": "Producción de madera aserrada.",
+          "unit": "m3"
+        },
+        {
+          "name": "consumo_trozos_m3",
+          "type": "number",
+          "description": "Consumo de trozos (materia prima).",
+          "unit": "m3"
+        },
+        {
+          "name": "capacidad_instalada_m3",
+          "type": "number",
+          "description": "Capacidad instalada teórica a un turno.",
+          "unit": "m3"
+        },
+        {
+          "name": "empleo_personas",
+          "type": "integer",
+          "description": "Personas ocupadas.",
+          "unit": "personas"
+        },
+        {
+          "name": "aserraderos_trabajando",
+          "type": "integer",
+          "description": "Aserraderos que trabajaron en el año."
+        },
+        {
+          "name": "aserraderos_paralizados",
+          "type": "integer",
+          "description": "Aserraderos paralizados en el año."
+        }
+      ],
+      "hash": "2d682fc2f8bb96d1",
+      "updated": "2026-12-12T06:11:49.820Z"
+    },
+    {
+      "id": "aserrio_especies",
+      "title": "Producción y consumo del aserrío por especie",
+      "description": "Producción de madera aserrada y consumo de trozos por año, región, tipo de aserradero, rango de producción y especie.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Datos en Línea",
+        "url": "https://wef.infor.cl/index.php/consultas-en-linea"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "aserrio_especies.csv",
+        "json": "aserrio_especies.json"
+      },
+      "rows": 5653,
+      "coverage": {
+        "desde": "2006",
+        "hasta": "2025"
+      },
+      "columns": [
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año de referencia."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "tipo_aserradero",
+          "type": "string",
+          "description": "Tipo según movilidad: permanente, movil_tradicional o movil_portatil."
+        },
+        {
+          "name": "rango_produccion",
+          "type": "string",
+          "description": "Rango de producción anual según INFOR (m³)."
+        },
+        {
+          "name": "rango_min_m3",
+          "type": "integer",
+          "description": "Límite inferior del rango de producción.",
+          "unit": "m3"
+        },
+        {
+          "name": "rango_max_m3",
+          "type": "integer",
+          "description": "Límite superior del rango de producción (vacío si no tiene tope).",
+          "unit": "m3"
+        },
+        {
+          "name": "tamano",
+          "type": "string",
+          "description": "Tamaño derivado del rango: sin_produccion, pequeno (≤ 5.000 m³), mediano (≤ 50.000 m³) o grande."
+        },
+        {
+          "name": "grupo_especie",
+          "type": "string",
+          "description": "Grupo de especies (Pino radiata, Eucalipto, Nativa, Exótica...)."
+        },
+        {
+          "name": "especie",
+          "type": "string",
+          "description": "Especie."
+        },
+        {
+          "name": "produccion_m3",
+          "type": "number",
+          "description": "Producción de madera aserrada.",
+          "unit": "m3"
+        },
+        {
+          "name": "consumo_trozos_m3",
+          "type": "number",
+          "description": "Consumo de trozos (materia prima).",
+          "unit": "m3"
+        }
+      ],
+      "hash": "2c71cd0cae2de509",
+      "updated": "2026-12-12T06:11:49.874Z"
+    },
+    {
+      "id": "precios",
+      "title": "Precios de trozos y productos del aserrío",
+      "description": "Precios nominales en pesos chilenos de trozos (aserrables, pulpables, etc.), madera aserrada, madera dimensionada y cepillada, y subproductos de aserradero, por región, provincia, especie y punto de venta.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Datos en Línea",
+        "url": "https://wef.infor.cl/index.php/consultas-en-linea"
+      },
+      "frequency": "trimestral",
+      "files": {
+        "csv": "precios.csv",
+        "json": "precios.json"
+      },
+      "rows": 80509,
+      "coverage": {
+        "desde": "1990-02",
+        "hasta": "2026-09"
+      },
+      "columns": [
+        {
+          "name": "periodo",
+          "type": "period",
+          "description": "Periodo de referencia (AAAA-MM)."
+        },
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año."
+        },
+        {
+          "name": "mes",
+          "type": "integer",
+          "description": "Mes."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "provincia",
+          "type": "string",
+          "description": "Provincia."
+        },
+        {
+          "name": "grupo_producto",
+          "type": "string",
+          "description": "Grupo de producto (p. ej. Madera en trozos)."
+        },
+        {
+          "name": "producto",
+          "type": "string",
+          "description": "Producto (p. ej. Trozos para aserrar)."
+        },
+        {
+          "name": "grupo_especie",
+          "type": "string",
+          "description": "Grupo de especies."
+        },
+        {
+          "name": "especie",
+          "type": "string",
+          "description": "Especie."
+        },
+        {
+          "name": "especificacion",
+          "type": "string",
+          "description": "Especificación del producto (dimensiones, condición...)."
+        },
+        {
+          "name": "punto_venta",
+          "type": "string",
+          "description": "Lugar de referencia del precio (puesto aserradero, planta, cancha...)."
+        },
+        {
+          "name": "unidad",
+          "type": "string",
+          "description": "Unidad del precio ($/m3, $/mr, $/t, $/pulg...)."
+        },
+        {
+          "name": "precio_clp",
+          "type": "number",
+          "description": "Precio (o precio mínimo si existe máximo).",
+          "unit": "CLP"
+        },
+        {
+          "name": "precio_max_clp",
+          "type": "number",
+          "description": "Precio máximo informado, si existe.",
+          "unit": "CLP"
+        }
+      ],
+      "hash": "5725eb3b6b06d5b3",
+      "updated": "2026-12-12T06:12:05.512Z"
+    },
+    {
+      "id": "exportaciones",
+      "title": "Exportaciones de madera aserrada, cepillada y trozos",
+      "description": "Volumen y valor FOB mensual de las exportaciones chilenas de madera aserrada, madera cepillada y trozos para aserrar, por producto, especie y país de destino.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Datos en Línea",
+        "url": "https://wef.infor.cl/index.php/consultas-en-linea"
+      },
+      "frequency": "mensual",
+      "files": {
+        "csv": "exportaciones.csv",
+        "json": "exportaciones.json"
+      },
+      "rows": 32242,
+      "coverage": {
+        "desde": "1980-12",
+        "hasta": "2026-08"
+      },
+      "columns": [
+        {
+          "name": "periodo",
+          "type": "period",
+          "description": "Periodo de referencia (AAAA-MM)."
+        },
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año."
+        },
+        {
+          "name": "mes",
+          "type": "integer",
+          "description": "Mes."
+        },
+        {
+          "name": "trimestre",
+          "type": "integer",
+          "description": "Trimestre (1 a 4)."
+        },
+        {
+          "name": "grupo_producto",
+          "type": "string",
+          "description": "Grupo de producto (p. ej. Madera aserrada)."
+        },
+        {
+          "name": "producto",
+          "type": "string",
+          "description": "Producto (p. ej. Madera aserrada tablones)."
+        },
+        {
+          "name": "grupo_especie",
+          "type": "string",
+          "description": "Grupo de especies."
+        },
+        {
+          "name": "especie",
+          "type": "string",
+          "description": "Especie."
+        },
+        {
+          "name": "pais_destino",
+          "type": "string",
+          "description": "País de destino."
+        },
+        {
+          "name": "unidad",
+          "type": "string",
+          "description": "Unidad del volumen (m3, ton...)."
+        },
+        {
+          "name": "volumen",
+          "type": "number",
+          "description": "Volumen exportado, en la unidad indicada."
+        },
+        {
+          "name": "valor_fob_usd",
+          "type": "number",
+          "description": "Valor FOB.",
+          "unit": "USD"
+        },
+        {
+          "name": "precio_fob_usd",
+          "type": "number",
+          "description": "Precio FOB promedio por unidad de volumen (valor FOB / volumen).",
+          "unit": "USD"
+        }
+      ],
+      "hash": "1185e29cbc5610d3",
+      "updated": "2026-12-12T06:12:25.001Z"
+    },
+    {
+      "id": "indicadores",
+      "title": "Dólar observado y UF (promedios mensuales)",
+      "description": "Promedio mensual del dólar observado y de la UF en pesos chilenos, para convertir precios a USD o UF.",
+      "source": {
+        "name": "mindicador.cl (datos del Banco Central de Chile)",
+        "url": "https://mindicador.cl"
+      },
+      "frequency": "mensual",
+      "files": {
+        "csv": "indicadores.csv",
+        "json": "indicadores.json"
+      },
+      "rows": 444,
+      "coverage": {
+        "desde": "1990-01",
+        "hasta": "2026-12"
+      },
+      "columns": [
+        {
+          "name": "periodo",
+          "type": "period",
+          "description": "Periodo (AAAA-MM)."
+        },
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año."
+        },
+        {
+          "name": "mes",
+          "type": "integer",
+          "description": "Mes."
+        },
+        {
+          "name": "dolar_clp",
+          "type": "number",
+          "description": "Promedio mensual del dólar observado.",
+          "unit": "CLP/USD"
+        },
+        {
+          "name": "uf_clp",
+          "type": "number",
+          "description": "Promedio mensual de la UF.",
+          "unit": "CLP/UF"
+        }
+      ],
+      "hash": "f31994d71c4cae68",
+      "updated": "2026-12-12T06:13:10.577Z"
+    }
+  ]
+}
