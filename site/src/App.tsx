@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { useData } from './lib/data.ts';
+import type { ExportacionesData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
+import { Portada } from './components/Portada.tsx';
+import { Produccion } from './components/Produccion.tsx';
+import { Precios } from './components/Precios.tsx';
+import { Exportaciones } from './components/Exportaciones.tsx';
+import { Descarga } from './components/Descarga.tsx';
+
+function Cargando({ error }: { error: string | null }) {
+  return <div className="cargando">{error ? `No se pudieron cargar los datos: ${error}` : 'Cargando datos…'}</div>;
+}
+
+export default function App() {
+  const prod = useData<ProduccionData>('produccion.json');
+  const precios = useData<PreciosData>('precios.json');
+  const exp = useData<ExportacionesData>('exportaciones.json');
+
+  const [seccion, setSeccion] = useState<Seccion>('produccion');
+  const [vProd, setVProd] = useState<{ anio: number | null; region: string }>({ anio: null, region: '08' });
+  const [vPrecios, setVPrecios] = useState<{ producto: string; especie: string; moneda: Moneda }>({
+    producto: 'Trozos para aserrar',
+    especie: 'pino',
+    moneda: 'clp',
+  });
+  const [vExp, setVExp] = useState<{ medida: Medida; anio: number | null }>({ medida: 'volumen', anio: null });
+
+  const anioProd = vProd.anio ?? prod.data?.anios.at(-1) ?? 2025;
+  const anioExp = vExp.anio ?? exp.data?.anual.at(-1)?.anio ?? 2025;
+
+  return (
+    <>
+      <a className="visualmente-oculto" href="#produccion">
+        Saltar al contenido
+      </a>
+      <Portada />
+      <main>
+        {prod.data ? (
+          <Produccion
+            data={prod.data}
+            anio={anioProd}
+            region={vProd.region}
+            onCambio={(c) => {
+              setSeccion('produccion');
+              setVProd((v) => ({ anio: c.anio ?? v.anio ?? anioProd, region: c.region ?? v.region }));
+            }}
+          />
+        ) : (
+          <Cargando error={prod.error} />
+        )}
+        {precios.data ? (
+          <Precios
+            data={precios.data}
+            {...vPrecios}
+            onCambio={(c) => {
+              setSeccion('precios');
+              setVPrecios((v) => ({ ...v, ...c }));
+            }}
+          />
+        ) : (
+          <Cargando error={precios.error} />
+        )}
+        {exp.data ? (
+          <Exportaciones
+            data={exp.data}
+            medida={vExp.medida}
+            anio={anioExp}
+            onCambio={(c) => {
+              setSeccion('exportaciones');
+              setVExp((v) => ({ medida: c.medida ?? v.medida, anio: c.anio ?? v.anio }));
+            }}
+          />
+        ) : (
+          <Cargando error={exp.error} />
+        )}
+        <Descarga
+          vista={{
+            seccion,
+            produccion: { anio: anioProd, region: vProd.region },
+            precios: vPrecios,
+            exportaciones: { anio: anioExp },
+          }}
+        />
+      </main>
+    </>
+  );
+}

@@ -105,6 +105,19 @@ Como validación, la suma de aserraderos de 2023 da **1.125 unidades, 800 trabaj
 2. Declara las columnas (`ColumnSpec`) y la clave única de cada conjunto.
 3. Regístralo en `pipeline/connectors.ts`.
 
+## Sitio
+
+La carpeta `site/` contiene el tablero web (React + Vite). Antes de compilar convierte los datos de `data/` en archivos JSON livianos para el navegador.
+
+```bash
+cd site
+npm install
+npm run dev     # servidor local en http://localhost:5173
+npm run build   # versión de producción en site/dist
+```
+
+Para publicarlo en Cloudflare Pages: directorio raíz `site`, comando `npm run build`, carpeta de salida `dist` y Node 24.
+
 ## Créditos de datos
 
 - Instituto Forestal (INFOR), Ministerio de Agricultura – *Datos en Línea*: Industria del Aserrío, Precios de Productos Forestales y Exportaciones Forestales.
