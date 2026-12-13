@@ -122,3 +122,19 @@ export const madera = {
   temprana: (t: number) => mezcla('#D49A62', '#F1D6AC', t),
   tardia: (t: number) => mezcla('#A8693E', '#CC9A66', t),
 };
+
+/**
+ * Pino radiata: madera clara color crema, más tostada en el duramen (centro) y
+ * más pálida en la albura (anillos exteriores). La madera tardía es una línea
+ * fina y oscura al final de cada anillo.
+ */
+const suave = (a: number, b: number, t: number) => {
+  const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
+  return x * x * (3 - 2 * x);
+};
+
+export const radiata = {
+  /** t: 0 en el centro, 1 en el anillo exterior. */
+  temprana: (t: number) => mezcla(mezcla('#D9B47C', '#E8CC98', Math.min(1, t / 0.6)), '#F3E4C0', suave(0.55, 0.85, t)),
+  tardia: (t: number) => mezcla(mezcla('#8E5E33', '#A2723F', Math.min(1, t / 0.6)), '#B88E58', suave(0.55, 0.85, t)),
+};

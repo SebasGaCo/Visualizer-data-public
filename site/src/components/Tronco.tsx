@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { contorno, madera } from '../lib/geo.ts';
+import { contorno, radiata } from '../lib/geo.ts';
 import { fmtMillones } from '../lib/format.ts';
 import { useMedia, useSeleccionFija } from '../lib/hooks.ts';
 import { TroncoBase, TroncoSuperficie } from './TroncoVolumen.tsx';
@@ -102,16 +102,17 @@ export function Tronco({ serie }: Props) {
         <TroncoBase c={C} r={R} k={n} />
         {[...anillos].reverse().map((a) => {
           const t = a.i / Math.max(1, n - 1);
-          const tardia = Math.max(2, (a.exterior - a.interior) * 0.22);
+          // Madera tardía: una línea fina y oscura al final del anillo.
+          const tardia = Math.min(3.2, Math.max(1.4, (a.exterior - a.interior) * 0.11));
           return (
             <g key={a.anio} className="tronco__anillo" style={{ ['--i' as string]: a.i }}>
-              <path d={contorno(C, C, a.exterior, a.i)} fill={madera.tardia(t)} />
-              <path d={contorno(C, C, a.exterior - tardia, a.i)} fill={madera.temprana(t)} />
+              <path d={contorno(C, C, a.exterior, a.i)} fill={radiata.tardia(t)} />
+              <path d={contorno(C, C, a.exterior - tardia, a.i)} fill={radiata.temprana(t)} />
             </g>
           );
         })}
         <g className="tronco__anillo" style={{ ['--i' as string]: 0 }}>
-          <circle cx={C} cy={C} r={MEDULA} fill="#B9773F" />
+          <circle cx={C} cy={C} r={MEDULA} fill="#C99A5E" />
           <circle cx={C} cy={C} r={4} fill="#7E4A27" />
           <path
             d={`M${C + 7},${C - 4} L${C + R * 0.55},${C - R * 0.33} L${C + R * 0.56},${C - R * 0.315} L${C + 9},${C + 1} Z`}
