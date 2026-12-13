@@ -1992,3 +1992,22 @@ a {
   opacity: 0.2;
   transform: scale(0.8);
 }
+
+.fsc__pefc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta);
+  text-underline-offset: 3px;
+}
+
+.fsc__pefc span {
+  padding: 1px 6px;
+  border: 1px solid var(--eucalipto);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #2f6b61;
+}

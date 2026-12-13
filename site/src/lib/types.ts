@@ -54,8 +54,11 @@ export interface FscData {
   fecha: string;
   /** Rango de producción desde el que se revisó. */
   umbral: string;
-  /** [razón social, estado, coincidencia, nombre en FSC, código, enlace, regiones, plantas, índice del mayor rango]. */
-  empresas: [string, EstadoFsc, '' | 'exacta' | 'similar', string, string, string, string[], number, number][];
+  /**
+   * [razón social, estado FSC, coincidencia, nombre en FSC, código FSC, enlace FSC, regiones, plantas,
+   * índice del mayor rango, código PEFC vigente ('' si no tiene), enlace PEFC].
+   */
+  empresas: [string, EstadoFsc, '' | 'exacta' | 'similar', string, string, string, string[], number, number, string, string][];
 }
 
 export interface MetaData {

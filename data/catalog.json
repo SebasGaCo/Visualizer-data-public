@@ -526,10 +526,10 @@
     },
     {
       "id": "certificaciones_fsc",
-      "title": "Certificados FSC de los aserraderos más grandes (revisión manual)",
-      "description": "Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar.",
+      "title": "Certificados FSC y PEFC de los aserraderos más grandes (revisión manual)",
+      "description": "Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar. Incluye además el certificado PEFC (CERTFOR) vigente, revisado en el buscador de PEFC.",
       "source": {
-        "name": "FSC Search (revisión manual)",
+        "name": "FSC Search y PEFC Find Certified (revisión manual)",
         "url": "https://search.fsc.org"
       },
       "frequency": "anual",
@@ -582,10 +582,25 @@
           "name": "coincidencia",
           "type": "string",
           "description": "exacta o similar (ver descripción del conjunto)."
+        },
+        {
+          "name": "pefc_estado",
+          "type": "string",
+          "description": "Vigente si la sociedad tiene un certificado PEFC de cadena de custodia vigente; No encontrado si no."
+        },
+        {
+          "name": "pefc_codigo",
+          "type": "string",
+          "description": "Código del certificado PEFC."
+        },
+        {
+          "name": "pefc_url",
+          "type": "string",
+          "description": "Ficha del certificado en el buscador de PEFC."
         }
       ],
-      "hash": "ed2fa08bc607196a",
-      "updated": "2026-12-13T06:08:57.956Z"
+      "hash": "1f8408a2219a048a",
+      "updated": "2026-12-13T15:01:04.170Z"
     },
     {
       "id": "indicadores",

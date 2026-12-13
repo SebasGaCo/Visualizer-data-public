@@ -240,6 +240,8 @@ write('fsc.json', {
         [...(p?.regiones ?? [])].sort((a, b) => ORDEN_REGIONES.indexOf(a) - ORDEN_REGIONES.indexOf(b)),
         p?.plantas ?? 0,
         p?.rango ?? -1,
+        r.pefc_estado === 'Vigente' ? String(r.pefc_codigo ?? '') : '',
+        r.pefc_estado === 'Vigente' ? String(r.pefc_url ?? '') : '',
       ];
     })
     .sort((a, b) => Number(b[8]) - Number(a[8]) || String(a[0]).localeCompare(String(b[0]), 'es')),

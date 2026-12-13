@@ -14,10 +14,11 @@ interface Props {
 
 type Empresa = FscData['empresas'][number];
 
-/** Grupo de cada empresa: vigente con el mismo nombre, por confirmar, o sin certificado vigente. */
+/** Grupo de cada empresa: vigente con el mismo nombre, por confirmar, o sin certificado FSC ni PEFC vigente. */
 export function grupoFsc(e: Empresa): Exclude<FiltroFsc, 'todas'> {
   if (e[1] === 'Vigente' && e[2] === 'exacta') return 'vigente';
   if (e[1] === 'Vigente') return 'confirmar';
+  if (e[9]) return 'vigente';
   return 'sin';
 }
 
@@ -28,7 +29,7 @@ export function filtrarFsc(data: FscData, filtro: FiltroFsc): Empresa[] {
 const ESTADO: Record<Exclude<FiltroFsc, 'todas'>, string> = {
   vigente: 'Vigente',
   confirmar: 'Vigente, nombre parecido',
-  sin: 'Sin certificado vigente',
+  sin: 'Sin FSC ni PEFC vigente',
 };
 
 /** Fecha AAAA-MM-DD leída como día local (evita el corrimiento por zona horaria). */
@@ -42,6 +43,8 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
   const sin = cuenta('sin');
   const nombreRegion = (c: string) => dir.regiones.find((r) => r.codigo === c)?.nombre ?? c;
   const lista = filtrarFsc(data, filtro);
+  const conPefc = data.empresas.filter((e) => e[9]);
+  const nombresPefc = conPefc.map((e) => e[0].replace(/ (SpA|S\.A\.)$/, ''));
 
   return (
     <section id="certificaciones" className="seccion seccion--neblina" aria-labelledby="certificaciones-titulo">
@@ -52,7 +55,9 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
         <p className="seccion__bajada">
           De las {fmtEntero(total)} empresas que aserran más de 20.000 m³ al año, {fmtEntero(vigentes)} tienen un certificado FSC vigente a su
           nombre y otras {fmtEntero(confirmar)} aparecen con un nombre muy parecido. Revisamos cada una a mano en el buscador oficial de FSC el{' '}
-          {fecha(data.fecha)}.
+          {fecha(data.fecha)}.{' '}
+          {conPefc.length > 0 &&
+            `Solo ${nombresPefc.slice(0, -1).join(', ')}${nombresPefc.length > 1 ? ' y ' : ''}${nombresPefc[nombresPefc.length - 1]} tienen además el sello PEFC (CERTFOR).`}
         </p>
 
         <div className="fsc__cuerpo">
@@ -70,7 +75,7 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
                 <i className="fsc__sello fsc__sello--confirmar" /> Vigente con nombre parecido
               </li>
               <li>
-                <i className="fsc__sello fsc__sello--sin" /> Sin certificado vigente
+                <i className="fsc__sello fsc__sello--sin" /> Sin FSC ni PEFC vigente
               </li>
             </ul>
             <p className="nota fsc__orden">Una marca por empresa, de la que más produce a la que menos.</p>
@@ -105,10 +110,15 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
                       {g === 'confirmar' && <p className="fsc__parecido">En FSC figura como {e[3]}</p>}
                     </div>
                     <div className="fsc__estado">
-                      <span className={`fsc__etiqueta fsc__etiqueta--${g}`}>{e[1] === 'Terminado' ? 'Certificado terminado' : e[1] === 'No encontrado' ? 'No encontrado' : ESTADO[g]}</span>
+                      <span className={`fsc__etiqueta fsc__etiqueta--${g}`}>{e[1] === 'Vigente' ? ESTADO[g] : e[9] ? 'Solo PEFC' : e[1] === 'Terminado' ? 'Certificado FSC terminado' : 'No encontrado'}</span>
                       {e[5] && (
                         <a href={e[5]} target="_blank" rel="noreferrer" className="fsc__codigo">
                           {e[4]}
+                        </a>
+                      )}
+                      {e[9] && (
+                        <a href={e[10]} target="_blank" rel="noreferrer" className="fsc__pefc" title="Certificado PEFC (CERTFOR) vigente">
+                          <span>PEFC</span> {e[9]}
                         </a>
                       )}
                     </div>
@@ -128,6 +138,12 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
               Tener un certificado vigente no significa que todo lo que vende la empresa sea certificado: eso se indica producto por producto en
               las facturas.
             </p>
+            <h3>Y PEFC</h3>
+            <p>
+              PEFC es el otro gran sistema de certificación forestal. En Chile funciona a través de CERTFOR, creado con apoyo de la industria y
+              CORFO. Una empresa puede tener uno, el otro o ambos; entre los aserraderos grandes, PEFC está prácticamente solo en las dos
+              forestales mayores.
+            </p>
             <h3>Cómo se revisó</h3>
             <p>
               FSC no publica su base de certificados como datos abiertos, así que buscamos cada empresa en{' '}
@@ -135,7 +151,11 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
                 search.fsc.org
               </a>
               . "Parecido" significa que el titular tiene un nombre muy parecido, por ejemplo una SpA donde INFOR registra una S.A., y no
-              pudimos confirmar que sea la misma empresa. Los estados pueden haber cambiado después de la revisión.
+              pudimos confirmar que sea la misma empresa. Los certificados PEFC salen de la lista de certificados vigentes de cadena de custodia en Chile en{' '}
+              <a href="https://one.pefc.org" target="_blank" rel="noreferrer">
+                one.pefc.org
+              </a>
+              . Los estados pueden haber cambiado después de la revisión.
             </p>
           </aside>
         </div>

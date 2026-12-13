@@ -10,6 +10,10 @@
  * Para actualizarla: repetir la búsqueda de cada empresa en search.fsc.org,
  * corregir estado, código y enlace, y cambiar FECHA_REVISION.
  *
+ * PEFC (en Chile, el sistema CERTFOR) se revisó en su buscador público
+ * (https://one.pefc.org) filtrando por Chile, cadena de custodia y estado
+ * vigente, y comparando esa lista con las mismas sociedades.
+ *
  * Coincidencia:
  * - "exacta": el titular del certificado tiene el mismo nombre que en INFOR
  *   (salvo mayúsculas, puntuación o abreviaturas de la misma forma societaria),
@@ -23,6 +27,13 @@ import type { Dataset, DatasetSpec, Row } from '../../types.ts';
 export const FECHA_REVISION = '2026-12-13';
 
 const BUSCADOR = 'https://search.fsc.org';
+const BUSCADOR_PEFC = 'https://one.pefc.org';
+
+/** Certificados PEFC vigentes de cadena de custodia: [razón social en INFOR, código, ruta de la ficha]. */
+const PEFC: [string, string, string][] = [
+  ['CMPC Maderas SpA', 'SGSCH-PEFC-COC-820009', '/search/entity/99893458-7ecd-4f48-9f61-866ea79b8569'],
+  ['Maderas Arauco S.A.', 'SGSCH-PEFC-COC-820010', '/search/entity/e7434c03-b948-46dc-8da9-420d78f15419'],
+];
 
 type Estado = 'Vigente' | 'Terminado' | 'No encontrado';
 type Coincidencia = 'exacta' | 'similar' | null;
@@ -72,10 +83,10 @@ const REVISION: [string, string | null, Estado, string | null, string | null, Co
 
 export const FSC_SPEC: DatasetSpec = {
   id: 'certificaciones_fsc',
-  title: 'Certificados FSC de los aserraderos más grandes (revisión manual)',
+  title: 'Certificados FSC y PEFC de los aserraderos más grandes (revisión manual)',
   description:
-    'Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar.',
-  source: { name: 'FSC Search (revisión manual)', url: BUSCADOR },
+    'Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar. Incluye además el certificado PEFC (CERTFOR) vigente, revisado en el buscador de PEFC.',
+  source: { name: 'FSC Search y PEFC Find Certified (revisión manual)', url: BUSCADOR },
   frequency: 'anual',
   key: ['razon_social'],
   columns: [
@@ -87,10 +98,14 @@ export const FSC_SPEC: DatasetSpec = {
     { name: 'codigo_certificado', type: 'string', description: 'Código del certificado FSC.' },
     { name: 'url', type: 'string', description: 'Ficha del certificado en el buscador de FSC.' },
     { name: 'coincidencia', type: 'string', description: 'exacta o similar (ver descripción del conjunto).' },
+    { name: 'pefc_estado', type: 'string', description: 'Vigente si la sociedad tiene un certificado PEFC de cadena de custodia vigente; No encontrado si no.' },
+    { name: 'pefc_codigo', type: 'string', description: 'Código del certificado PEFC.' },
+    { name: 'pefc_url', type: 'string', description: 'Ficha del certificado en el buscador de PEFC.' },
   ],
 };
 
 export async function fetchFsc(): Promise<Dataset[]> {
+  const pefc = new Map(PEFC.map(([razon, codigo, ruta]) => [razon, { codigo, url: `${BUSCADOR_PEFC}${ruta}` }]));
   const rows: Row[] = REVISION.map(([razon, nombre, estado, codigo, ruta, coincidencia]) => ({
     periodo: FECHA_REVISION.slice(0, 7),
     fecha_revision: FECHA_REVISION,
@@ -100,6 +115,9 @@ export async function fetchFsc(): Promise<Dataset[]> {
     codigo_certificado: codigo,
     url: ruta ? `${BUSCADOR}${ruta}` : null,
     coincidencia,
+    pefc_estado: pefc.has(razon) ? 'Vigente' : 'No encontrado',
+    pefc_codigo: pefc.get(razon)?.codigo ?? null,
+    pefc_url: pefc.get(razon)?.url ?? null,
   }));
   return [{ spec: FSC_SPEC, rows }];
 }

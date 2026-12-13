@@ -32,17 +32,17 @@ function tablaVista(
   fsc: FscData | null,
 ): Tabla | null {
   if (v.seccion === 'certificaciones' && fsc) {
-    const nombres = { todas: 'Todas', vigente: 'Vigente', confirmar: 'Vigente con nombre parecido', sin: 'Sin certificado vigente' } as const;
+    const nombres = { todas: 'Todas', vigente: 'Vigente', confirmar: 'Vigente con nombre parecido', sin: 'Sin FSC ni PEFC vigente' } as const;
     return {
       nombre: `certificados-fsc-${fsc.fecha}`,
       filtros: [
-        ['Sección', 'Certificados FSC'],
+        ['Sección', 'Certificados FSC y PEFC'],
         ['Estado', nombres[v.certificaciones]],
         ['Revisión', fsc.fecha],
         ['Incluye', 'Empresas sobre 20.000 m³ al año'],
       ],
-      columnas: ['fecha_revision', 'razon_social', 'estado', 'coincidencia', 'nombre_fsc', 'codigo_certificado', 'url'],
-      filas: filtrarFsc(fsc, v.certificaciones).map((e) => [fsc.fecha, e[0], e[1], e[2], e[3], e[4], e[5]]),
+      columnas: ['fecha_revision', 'razon_social', 'estado', 'coincidencia', 'nombre_fsc', 'codigo_certificado', 'url', 'pefc_codigo', 'pefc_url'],
+      filas: filtrarFsc(fsc, v.certificaciones).map((e) => [fsc.fecha, e[0], e[1], e[2], e[3], e[4], e[5], e[9], e[10]]),
     };
   }
   if (v.seccion === 'directorio' && dir) {
