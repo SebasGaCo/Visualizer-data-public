@@ -525,6 +525,69 @@
       "updated": "2026-12-13T04:59:13.601Z"
     },
     {
+      "id": "certificaciones_fsc",
+      "title": "Certificados FSC de los aserraderos más grandes (revisión manual)",
+      "description": "Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar.",
+      "source": {
+        "name": "FSC Search (revisión manual)",
+        "url": "https://search.fsc.org"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "certificaciones_fsc.csv",
+        "json": "certificaciones_fsc.json"
+      },
+      "rows": 39,
+      "coverage": {
+        "desde": "2026-12",
+        "hasta": "2026-12"
+      },
+      "columns": [
+        {
+          "name": "periodo",
+          "type": "period",
+          "description": "Mes de la revisión (AAAA-MM)."
+        },
+        {
+          "name": "fecha_revision",
+          "type": "string",
+          "description": "Fecha de la revisión (AAAA-MM-DD)."
+        },
+        {
+          "name": "razon_social",
+          "type": "string",
+          "description": "Razón social del titular según el directorio de INFOR (sin el nombre de la planta)."
+        },
+        {
+          "name": "nombre_fsc",
+          "type": "string",
+          "description": "Nombre del titular o sitio en el buscador de FSC."
+        },
+        {
+          "name": "estado",
+          "type": "string",
+          "description": "Vigente, Terminado o No encontrado."
+        },
+        {
+          "name": "codigo_certificado",
+          "type": "string",
+          "description": "Código del certificado FSC."
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "Ficha del certificado en el buscador de FSC."
+        },
+        {
+          "name": "coincidencia",
+          "type": "string",
+          "description": "exacta o similar (ver descripción del conjunto)."
+        }
+      ],
+      "hash": "ed2fa08bc607196a",
+      "updated": "2026-12-13T06:08:57.956Z"
+    },
+    {
       "id": "indicadores",
       "title": "Dólar observado y UF (promedios mensuales)",
       "description": "Promedio mensual del dólar observado y de la UF en pesos chilenos, para convertir precios a USD o UF.",

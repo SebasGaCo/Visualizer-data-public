@@ -18,6 +18,7 @@ Todos están en [`data/`](data/). El catálogo completo, con la descripción de 
 | `exportaciones` | Volumen y valor FOB (USD) de madera aserrada, cepillada y trozos para aserrar, por producto, especie y país de destino | Mensual | 1980 → |
 | `directorio_aserraderos` | Aserraderos trabajando cuyo titular es una **sociedad**: razón social, región, provincia, ciudad, rango de producción anual, productos y especies (sin personas naturales ni datos de contacto) | Anual | Última edición |
 | `directorio_resumen` | Aserraderos del directorio por región y rango de producción, separando sociedades de otros titulares | Anual | Última edición |
+| `certificaciones_fsc` | Estado del certificado FSC de cadena de custodia de las sociedades del directorio con producción sobre 20.000 m³ al año, **revisado a mano** en el buscador oficial de FSC | Revisión manual | Fecha de revisión |
 | `indicadores` | Dólar observado y UF, promedios mensuales (para convertir precios a USD o UF) | Mensual | 1990 → |
 
 ### Formatos
@@ -125,6 +126,10 @@ Se publica en Cloudflare Workers con archivos estáticos (configuración en `sit
 ### Sobre el directorio de aserraderos
 
 Viene del [Directorio de la Industria Forestal Primaria](https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal) de INFOR, que autoriza su uso citando a INFOR como fuente y prohíbe su comercialización o uso publicitario. Aquí solo se publican por nombre los titulares con forma societaria declarada (S.A., SpA, Ltda., EIRL, etc.); el resto, en su mayoría personas naturales, se cuenta de forma agregada. No se republican direcciones, teléfonos, correos ni sitios web.
+
+### Sobre los certificados FSC
+
+FSC no publica su base de certificados como datos abiertos ni permite exportarla, así que `certificaciones_fsc` no se descarga automáticamente: es una revisión hecha a mano en [search.fsc.org](https://search.fsc.org), registrada en `pipeline/sources/manual/fsc.ts` con su fecha. Cada fila indica si el titular del certificado coincide exactamente con el nombre de INFOR o solo es similar (por ejemplo, una SpA donde INFOR registra una S.A.). Para actualizarla hay que repetir la búsqueda y cambiar la fecha de revisión.
 
 ## Créditos de datos
 

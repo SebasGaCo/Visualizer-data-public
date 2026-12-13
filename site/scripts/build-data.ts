@@ -212,6 +212,40 @@ write('directorio.json', {
 });
 
 // ---------------------------------------------------------------------------
+// Certificados FSC (revisión manual de las sociedades más grandes)
+// ---------------------------------------------------------------------------
+const fscFilas = load('certificaciones_fsc.json');
+const plantasPorEmpresa = new Map<string, { regiones: Set<string>; plantas: number; rango: number }>();
+for (const r of empresasDir) {
+  const base = String(r.razon_social).replace(/\s*\(.*\)\s*$/, '').trim();
+  const p = plantasPorEmpresa.get(base) ?? { regiones: new Set<string>(), plantas: 0, rango: -1 };
+  p.regiones.add(String(r.region_codigo));
+  p.plantas += 1;
+  p.rango = Math.max(p.rango, idxRango(r.produccion_rango));
+  plantasPorEmpresa.set(base, p);
+}
+write('fsc.json', {
+  fecha: String(fscFilas[0]?.fecha_revision ?? ''),
+  umbral: rangos.find((r) => /^20\.001/.test(r)) ?? '',
+  empresas: fscFilas
+    .map((r) => {
+      const p = plantasPorEmpresa.get(String(r.razon_social));
+      return [
+        String(r.razon_social),
+        String(r.estado),
+        r.coincidencia ?? '',
+        r.nombre_fsc ?? '',
+        r.codigo_certificado ?? '',
+        r.url ?? '',
+        [...(p?.regiones ?? [])].sort((a, b) => ORDEN_REGIONES.indexOf(a) - ORDEN_REGIONES.indexOf(b)),
+        p?.plantas ?? 0,
+        p?.rango ?? -1,
+      ];
+    })
+    .sort((a, b) => Number(b[8]) - Number(a[8]) || String(a[0]).localeCompare(String(b[0]), 'es')),
+});
+
+// ---------------------------------------------------------------------------
 // Metadatos de los conjuntos completos
 // ---------------------------------------------------------------------------
 const catalog = JSON.parse(readFileSync(join(dataDir, 'catalog.json'), 'utf8')) as {

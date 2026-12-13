@@ -1,8 +1,9 @@
 import { RAW_URL, REPO_URL, useData } from '../lib/data.ts';
 import { type Cell, descargar, toCsv, toJson } from '../lib/download.ts';
 import { fmtEntero, fmtFecha } from '../lib/format.ts';
+import { type FiltroFsc, filtrarFsc } from './Certificaciones.tsx';
 import { etiquetaRango, type FiltroDirectorio, filtrarEmpresas } from './Directorio.tsx';
-import type { DirectorioData, ExportacionesData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
+import type { DirectorioData, ExportacionesData, FscData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
 
 export interface Vista {
   seccion: Seccion;
@@ -10,6 +11,7 @@ export interface Vista {
   precios: { producto: string; especie: string; moneda: Moneda };
   exportaciones: { anio: number };
   directorio: FiltroDirectorio;
+  certificaciones: FiltroFsc;
 }
 
 interface Tabla {
@@ -27,7 +29,22 @@ function tablaVista(
   precios: PreciosData | null,
   exp: ExportacionesData | null,
   dir: DirectorioData | null,
+  fsc: FscData | null,
 ): Tabla | null {
+  if (v.seccion === 'certificaciones' && fsc) {
+    const nombres = { todas: 'Todas', vigente: 'Vigente', confirmar: 'Vigente con nombre parecido', sin: 'Sin certificado vigente' } as const;
+    return {
+      nombre: `certificados-fsc-${fsc.fecha}`,
+      filtros: [
+        ['Sección', 'Certificados FSC'],
+        ['Estado', nombres[v.certificaciones]],
+        ['Revisión', fsc.fecha],
+        ['Incluye', 'Empresas sobre 20.000 m³ al año'],
+      ],
+      columnas: ['fecha_revision', 'razon_social', 'estado', 'coincidencia', 'nombre_fsc', 'codigo_certificado', 'url'],
+      filas: filtrarFsc(fsc, v.certificaciones).map((e) => [fsc.fecha, e[0], e[1], e[2], e[3], e[4], e[5]]),
+    };
+  }
   if (v.seccion === 'directorio' && dir) {
     const f = v.directorio;
     const region = dir.regiones.find((r) => r.codigo === f.region)?.nombre ?? 'Todas';
@@ -112,7 +129,8 @@ export function Descarga({ vista }: { vista: Vista }) {
   const { data: precios } = useData<PreciosData>('precios.json');
   const { data: exp } = useData<ExportacionesData>('exportaciones.json');
   const { data: dir } = useData<DirectorioData>('directorio.json');
-  const tabla = tablaVista(vista, prod, precios, exp, dir);
+  const { data: fsc } = useData<FscData>('fsc.json');
+  const tabla = tablaVista(vista, prod, precios, exp, dir, fsc);
 
   return (
     <section id="datos" className="seccion seccion--oscura" aria-labelledby="datos-titulo">

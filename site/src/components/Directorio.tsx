@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { REPO_URL } from '../lib/data.ts';
 import { fmtEntero } from '../lib/format.ts';
-import type { DirectorioData } from '../lib/types.ts';
+import type { DirectorioData, FscData } from '../lib/types.ts';
+import { grupoFsc } from './Certificaciones.tsx';
 
 export interface FiltroDirectorio {
   region: string;
@@ -11,6 +12,7 @@ export interface FiltroDirectorio {
 
 interface Props extends FiltroDirectorio {
   data: DirectorioData;
+  fsc?: FscData | null;
   onCambio: (v: Partial<FiltroDirectorio>) => void;
 }
 
@@ -39,7 +41,9 @@ export function filtrarEmpresas(data: DirectorioData, f: FiltroDirectorio) {
   );
 }
 
-export function Directorio({ data, region, rango, busqueda, onCambio }: Props) {
+export function Directorio({ data, fsc, region, rango, busqueda, onCambio }: Props) {
+  const fscPorEmpresa = useMemo(() => new Map((fsc?.empresas ?? []).map((e) => [e[0], grupoFsc(e)])), [fsc]);
+  const sello = (nombre: string) => fscPorEmpresa.get(nombre.replace(/\s*\(.*\)\s*$/, '').trim());
   const [visibles, setVisibles] = useState(PAGINA);
   const nombreRegion = (codigo: string) => data.regiones.find((r) => r.codigo === codigo)?.nombre ?? codigo;
 
@@ -168,7 +172,14 @@ export function Directorio({ data, region, rango, busqueda, onCambio }: Props) {
               {empresas.slice(0, visibles).map(([nombre, reg, , ciudad, r, especies]) => (
                 <li key={`${nombre}|${reg}|${ciudad}|${r}`} className="empresa">
                   <div>
-                    <p className="empresa__nombre">{nombre}</p>
+                    <p className="empresa__nombre">
+                      {nombre}
+                      {sello(nombre) === 'vigente' && (
+                        <a className="empresa__fsc" href="#certificaciones" title="Certificado FSC vigente a su nombre">
+                          FSC
+                        </a>
+                      )}
+                    </p>
                     <p className="empresa__lugar">{[ciudad, nombreRegion(reg)].filter(Boolean).join(', ')}</p>
                   </div>
                   <div className="empresa__datos">

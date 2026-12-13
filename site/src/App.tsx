@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useData } from './lib/data.ts';
-import type { DirectorioData, ExportacionesData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
+import type { DirectorioData, ExportacionesData, FscData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
 import { Portada } from './components/Portada.tsx';
 import { Produccion } from './components/Produccion.tsx';
 import { Precios } from './components/Precios.tsx';
 import { Exportaciones } from './components/Exportaciones.tsx';
 import { Descarga } from './components/Descarga.tsx';
 import { Directorio, type FiltroDirectorio } from './components/Directorio.tsx';
+import { Certificaciones, type FiltroFsc } from './components/Certificaciones.tsx';
 
 function Cargando({ error }: { error: string | null }) {
   return <div className="cargando">{error ? `No se pudieron cargar los datos: ${error}` : 'Cargando datos…'}</div>;
@@ -17,6 +18,7 @@ export default function App() {
   const precios = useData<PreciosData>('precios.json');
   const exp = useData<ExportacionesData>('exportaciones.json');
   const dir = useData<DirectorioData>('directorio.json');
+  const fsc = useData<FscData>('fsc.json');
 
   const [seccion, setSeccion] = useState<Seccion>('produccion');
   const [vProd, setVProd] = useState<{ anio: number | null; region: string }>({ anio: null, region: '08' });
@@ -28,6 +30,8 @@ export default function App() {
   const [vExp, setVExp] = useState<{ medida: Medida; anio: number | null }>({ medida: 'volumen', anio: null });
 
   const [vDir, setVDir] = useState<FiltroDirectorio>({ region: 'todas', rango: null, busqueda: '' });
+
+  const [vFsc, setVFsc] = useState<FiltroFsc>('todas');
 
   const anioProd = vProd.anio ?? prod.data?.anios.at(-1) ?? 2025;
   const anioExp = vExp.anio ?? exp.data?.anual.at(-1)?.anio ?? 2025;
@@ -80,6 +84,7 @@ export default function App() {
         {dir.data ? (
           <Directorio
             data={dir.data}
+            fsc={fsc.data}
             {...vDir}
             onCambio={(c) => {
               setSeccion('directorio');
@@ -89,6 +94,19 @@ export default function App() {
         ) : (
           <Cargando error={dir.error} />
         )}
+        {fsc.data && dir.data ? (
+          <Certificaciones
+            data={fsc.data}
+            dir={dir.data}
+            filtro={vFsc}
+            onCambio={(f) => {
+              setSeccion('certificaciones');
+              setVFsc(f);
+            }}
+          />
+        ) : (
+          <Cargando error={fsc.error ?? dir.error} />
+        )}
         <Descarga
           vista={{
             seccion,
@@ -96,6 +114,7 @@ export default function App() {
             precios: vPrecios,
             exportaciones: { anio: anioExp },
             directorio: vDir,
+            certificaciones: vFsc,
           }}
         />
       </main>

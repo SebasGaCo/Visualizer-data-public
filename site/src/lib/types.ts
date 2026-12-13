@@ -47,6 +47,17 @@ export interface DirectorioData {
   empresas: [string, string, string, string, number, string][];
 }
 
+export type EstadoFsc = 'Vigente' | 'Terminado' | 'No encontrado';
+
+export interface FscData {
+  /** Fecha de la revisión manual (AAAA-MM-DD). */
+  fecha: string;
+  /** Rango de producción desde el que se revisó. */
+  umbral: string;
+  /** [razón social, estado, coincidencia, nombre en FSC, código, enlace, regiones, plantas, índice del mayor rango]. */
+  empresas: [string, EstadoFsc, '' | 'exacta' | 'similar', string, string, string, string[], number, number][];
+}
+
 export interface MetaData {
   actualizado: string;
   conjuntos: {
@@ -61,4 +72,4 @@ export interface MetaData {
 
 export type Moneda = 'clp' | 'usd' | 'uf';
 export type Medida = 'volumen' | 'fob';
-export type Seccion = 'produccion' | 'precios' | 'exportaciones' | 'directorio';
+export type Seccion = 'produccion' | 'precios' | 'exportaciones' | 'directorio' | 'certificaciones';
