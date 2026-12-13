@@ -1755,6 +1755,13 @@ a {
 
 .empresas__mas {
   margin-top: 24px;
+  border-color: var(--tinta-suave);
+  color: var(--tinta);
+}
+
+.empresas__mas:hover {
+  border-color: var(--tinta);
+  background: var(--neblina);
 }
 
 .directorio__nota {
