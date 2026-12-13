@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import { contorno, madera } from '../lib/geo.ts';
 import { fmtMillones } from '../lib/format.ts';
 import { useMedia, useSeleccionFija } from '../lib/hooks.ts';
+import { TroncoBase, TroncoSuperficie } from './TroncoVolumen.tsx';
 
 interface Props {
   serie: { anio: number; produccion: number }[];
@@ -13,9 +14,6 @@ const ANCHO_ANILLOS = 268;
 
 /** Veta: contornos que siguen la forma de los anillos hacia el fondo, cada vez más separados e irregulares. */
 const VETA = Array.from({ length: 22 }, (_, i) => ({ k: i, r: 330 * Math.pow(1.13, i + 1), amp: 2.2 + i * 0.7 }));
-
-/** Cortes de sierra: posición horizontal de cada corte, como fracción del radio (tapas y tablas). */
-const CORTES = [-0.74, -0.46, -0.16, 0.16, 0.46, 0.74];
 
 /**
  * Corte transversal de un tronco: cada anillo es un año y su grosor es la
@@ -67,8 +65,24 @@ export function Tronco({ serie }: Props) {
 
   const sel = activo ? anillos[activo.i] : undefined;
 
+  // Inclinación leve hacia el cursor (solo con mouse; el CSS la limita a pantallas con puntero fino).
+  function inclinar(e: React.PointerEvent<HTMLElement>) {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget;
+    const b = el.getBoundingClientRect();
+    const dx = (e.clientX - b.left) / b.width - 0.5;
+    const dy = (e.clientY - b.top) / b.height - 0.5;
+    el.style.setProperty('--inclina-y', `${(dx * 7).toFixed(2)}deg`);
+    el.style.setProperty('--inclina-x', `${(-dy * 7).toFixed(2)}deg`);
+  }
+
+  function enderezar(e: React.PointerEvent<HTMLElement>) {
+    e.currentTarget.style.removeProperty('--inclina-x');
+    e.currentTarget.style.removeProperty('--inclina-y');
+  }
+
   return (
-    <figure ref={fija.ref} className="tronco tronco--entrada" style={{ margin: 0 }}>
+    <figure ref={fija.ref} className="tronco tronco--entrada" style={{ margin: 0 }} onPointerMove={inclinar} onPointerLeave={enderezar}>
       <svg
         ref={svgRef}
         viewBox={`0 0 640 ${alto}`}
@@ -85,10 +99,7 @@ export function Tronco({ serie }: Props) {
             ))}
           </g>
         </g>
-        <g className="tronco__anillo" style={{ ['--i' as string]: n }}>
-          <path d={contorno(C, C, R + 20, 1)} fill="#3E2B21" />
-          <path d={contorno(C, C, R + 8, 2)} fill="#6B4A36" />
-        </g>
+        <TroncoBase c={C} r={R} k={n} />
         {[...anillos].reverse().map((a) => {
           const t = a.i / Math.max(1, n - 1);
           const tardia = Math.max(2, (a.exterior - a.interior) * 0.22);
@@ -109,13 +120,7 @@ export function Tronco({ serie }: Props) {
           />
         </g>
 
-        <g className="tronco__cortes" aria-hidden="true" opacity={sel ? 0.2 : 1}>
-          {CORTES.map((f, j) => {
-            const x = C + f * (R - 6);
-            const h = Math.sqrt(Math.max(0, (R - 6) ** 2 - (f * (R - 6)) ** 2));
-            return <line key={f} x1={x} y1={C - h} x2={x} y2={C + h} pathLength={1} style={{ ['--j' as string]: j }} />;
-          })}
-        </g>
+        <TroncoSuperficie c={C} r={R} k={ultimo.i} />
 
         <g className="tronco__aparece">
         <g className="tronco__marca" opacity={sel ? 0.25 : 1}>

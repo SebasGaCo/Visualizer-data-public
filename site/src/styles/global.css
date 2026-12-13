@@ -2042,7 +2042,7 @@ a {
 }
 
 /* ---------------------------------------------------------------------- */
-/* Portada: veta del fondo y corte de sierra                              */
+/* Portada: veta del fondo                                                */
 /* ---------------------------------------------------------------------- */
 
 /* El texto y la cabecera quedan sobre la veta, que se dibuja desde el tronco. */
@@ -2103,37 +2103,18 @@ a {
   transform-origin: 320px 320px;
 }
 
-.tronco__cortes {
-  pointer-events: none;
-  stroke: #4a2f20;
-  stroke-width: 2;
-  stroke-linecap: round;
-  transition: opacity 0.3s;
+
+
+/* Volumen del tronco: textura, luz y sombra aparecen cuando terminan de crecer los anillos. */
+.tronco--entrada .tronco__volumen,
+.tronco--entrada .tronco__sombra {
+  animation: aparece 0.9s var(--ease) 1.3s both;
 }
 
-.tronco__cortes line {
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 0;
-  opacity: 0.6;
-}
-
-.tronco--entrada .tronco__cortes line {
-  animation: sierra 0.55s cubic-bezier(0.55, 0, 0.3, 1) both;
-  animation-delay: calc(2.3s + var(--j) * 0.14s);
-}
-
-@keyframes sierra {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.6;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tronco svg {
+    transform: perspective(1400px) rotateX(var(--inclina-x, 0deg)) rotateY(var(--inclina-y, 0deg));
+    transition: transform 0.6s var(--ease);
+    will-change: transform;
   }
 }
-
