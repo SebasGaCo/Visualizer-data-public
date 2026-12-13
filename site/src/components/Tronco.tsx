@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { contorno, madera } from '../lib/geo.ts';
 import { fmtMillones } from '../lib/format.ts';
-import { useMedia } from '../lib/hooks.ts';
+import { useMedia, useSeleccionFija } from '../lib/hooks.ts';
 
 interface Props {
   serie: { anio: number; produccion: number }[];
@@ -19,6 +19,7 @@ export function Tronco({ serie }: Props) {
   const angosto = useMedia('(max-width: 900px)');
   const svgRef = useRef<SVGSVGElement>(null);
   const [activo, setActivo] = useState<{ i: number; x: number; y: number } | null>(null);
+  const fija = useSeleccionFija<HTMLElement>(activo !== null, () => setActivo(null));
 
   const anillos = useMemo(() => {
     const total = serie.reduce((s, a) => s + a.produccion, 0);
@@ -61,7 +62,7 @@ export function Tronco({ serie }: Props) {
   const sel = activo ? anillos[activo.i] : undefined;
 
   return (
-    <figure className="tronco tronco--entrada" style={{ margin: 0 }}>
+    <figure ref={fija.ref} className="tronco tronco--entrada" style={{ margin: 0 }}>
       <svg
         ref={svgRef}
         viewBox={`0 0 640 ${alto}`}
@@ -69,7 +70,7 @@ export function Tronco({ serie }: Props) {
         aria-label={`Corte de un tronco con ${n} anillos, uno por año entre ${anillos[0]?.anio} y ${ultimo.anio}. El grosor de cada anillo es la producción nacional de madera aserrada de ese año.`}
         onPointerMove={mover}
         onPointerDown={mover}
-        onPointerLeave={() => setActivo(null)}
+        onPointerLeave={fija.alSalir}
       >
         <g className="tronco__anillo" style={{ ['--i' as string]: n }}>
           <path d={contorno(C, C, R + 20, 1)} fill="#3E2B21" />

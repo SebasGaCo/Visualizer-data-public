@@ -48,3 +48,30 @@ export function useNumeroAnimado(valor: number): number {
   }, [valor, reducir]);
   return actual;
 }
+
+/**
+ * En pantallas táctiles el navegador avisa que el puntero "salió" del gráfico
+ * apenas se levanta el dedo, así que el dato tocado desaparecía. Con este hook
+ * la selección hecha con el dedo queda fija hasta tocar fuera del gráfico; con
+ * mouse se sigue limpiando al salir.
+ */
+export function useSeleccionFija<T extends Element>(activa: boolean, limpiar: () => void) {
+  const ref = useRef<T>(null);
+  const limpiarRef = useRef(limpiar);
+  limpiarRef.current = limpiar;
+
+  useEffect(() => {
+    if (!activa) return;
+    const fuera = (e: PointerEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) limpiarRef.current();
+    };
+    document.addEventListener('pointerdown', fuera);
+    return () => document.removeEventListener('pointerdown', fuera);
+  }, [activa]);
+
+  const alSalir = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') limpiar();
+  };
+
+  return { ref, alSalir };
+}

@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { scaleLinear } from 'd3-scale';
 import { area, curveMonotoneX, line } from 'd3-shape';
 import { fmtPct, fmtPeriodo, fmtPrecio } from '../lib/format.ts';
-import { useAncho, useMedia } from '../lib/hooks.ts';
+import { useAncho, useMedia, useSeleccionFija } from '../lib/hooks.ts';
 import type { Moneda, PreciosData } from '../lib/types.ts';
 import { Segmentado } from './Segmentado.tsx';
 
@@ -40,6 +40,7 @@ export function Precios({ data, producto, especie, moneda, onCambio }: Props) {
   const angosto = useMedia('(max-width: 900px)');
   const [ref, ancho] = useAncho<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
+  const fija = useSeleccionFija<HTMLDivElement>(hover !== null, () => setHover(null));
 
   const clave = `${producto}|${especie}`;
   const base = data.series[clave] ?? [];
@@ -162,6 +163,7 @@ export function Precios({ data, producto, especie, moneda, onCambio }: Props) {
         </div>
 
         <div className="precios__grafico grafico" ref={ref}>
+          <div ref={fija.ref}>
           <p className="etiqueta" style={{ marginBottom: 12 }}>
             {UNIDAD[moneda]}, promedio nacional
           </p>
@@ -217,7 +219,7 @@ export function Precios({ data, producto, especie, moneda, onCambio }: Props) {
                   style={{ touchAction: 'pan-y' }}
                   onPointerMove={mover}
                   onPointerDown={mover}
-                  onPointerLeave={() => setHover(null)}
+                  onPointerLeave={fija.alSalir}
                 />
               </g>
             </svg>
@@ -240,6 +242,7 @@ export function Precios({ data, producto, especie, moneda, onCambio }: Props) {
               {fmtPrecio(ultimo.v, moneda)} en {fmtPeriodo(ultimo.periodo).toLowerCase()}
             </p>
           )}
+          </div>
         </div>
 
         {alza && (
@@ -250,7 +253,7 @@ export function Precios({ data, producto, especie, moneda, onCambio }: Props) {
         )}
         <p className="nota" style={{ marginTop: 16, maxWidth: '60em' }}>
           Promedio de los precios informados por INFOR para el producto y la especie elegidos, puestos en planta. En dólares y UF se convierte con el valor
-          promedio del mes según mindicador.cl. Pasa el cursor o el dedo sobre el gráfico para ver cada periodo.
+          promedio del mes según mindicador.cl. Pasa el cursor o toca el gráfico para ver cada periodo; puedes deslizar el dedo hacia los lados para recorrerlo.
         </p>
       </div>
     </section>
