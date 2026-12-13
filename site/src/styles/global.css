@@ -431,6 +431,7 @@ a {
   position: relative;
   justify-self: center;
   width: min(100%, 640px);
+  container-type: inline-size;
 }
 
 .tronco svg {
@@ -1481,6 +1482,19 @@ a {
 .tronco--entrada .tronco__nota,
 .tronco--entrada .tronco__leyenda {
   animation: aparece 0.6s var(--ease) 1.6s both;
+}
+
+/* Tronco angosto (pantallas medianas): las notas laterales no caben; se usa el pie de texto. */
+@container (max-width: 440px) {
+  .tronco__nota,
+  .tronco__leyenda,
+  .tronco__guia {
+    display: none;
+  }
+
+  .tronco__pie {
+    display: block;
+  }
 }
 
 @keyframes aparece {
