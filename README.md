@@ -2,6 +2,8 @@
 
 Datos abiertos del **sector aserrío chileno**, descargados automáticamente desde fuentes públicas, limpios y normalizados en **CSV y JSON**, listos para análisis y visualización.
 
+**Sitio en vivo: [aserrio.docadunelabs.cl](https://aserrio.docadunelabs.cl)**
+
 > Fuente principal: **Instituto Forestal (INFOR) – [Datos en Línea](https://wef.infor.cl/index.php/consultas-en-linea)**. Conversión de moneda: **[mindicador.cl](https://mindicador.cl)** (datos del Banco Central de Chile).
 
 ## Conjuntos de datos
@@ -107,7 +109,7 @@ Como validación, la suma de aserraderos de 2023 da **1.125 unidades, 800 trabaj
 
 ## Sitio
 
-La carpeta `site/` contiene el tablero web (React + Vite). Antes de compilar convierte los datos de `data/` en archivos JSON livianos para el navegador.
+La carpeta `site/` contiene el tablero web (React + Vite), publicado en [aserrio.docadunelabs.cl](https://aserrio.docadunelabs.cl). Antes de compilar convierte los datos de `data/` en archivos JSON livianos para el navegador.
 
 ```bash
 cd site
