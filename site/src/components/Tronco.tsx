@@ -11,6 +11,12 @@ const C = 320;
 const MEDULA = 14;
 const ANCHO_ANILLOS = 268;
 
+/** Veta: contornos que siguen la forma de los anillos hacia el fondo, cada vez más separados e irregulares. */
+const VETA = Array.from({ length: 22 }, (_, i) => ({ k: i, r: 330 * Math.pow(1.13, i + 1), amp: 2.2 + i * 0.7 }));
+
+/** Cortes de sierra: posición horizontal de cada corte, como fracción del radio (tapas y tablas). */
+const CORTES = [-0.74, -0.46, -0.16, 0.16, 0.46, 0.74];
+
 /**
  * Corte transversal de un tronco: cada anillo es un año y su grosor es la
  * producción nacional de madera aserrada de ese año.
@@ -72,6 +78,13 @@ export function Tronco({ serie }: Props) {
         onPointerDown={mover}
         onPointerLeave={fija.alSalir}
       >
+        <g className="tronco__veta" aria-hidden="true">
+          <g className="tronco__veta-giro">
+            {VETA.map((v) => (
+              <path key={v.k} d={contorno(C, C, Math.max(v.r, R + 40 + v.k * 18), v.k + 3, v.k * 0.4, v.amp, 180)} />
+            ))}
+          </g>
+        </g>
         <g className="tronco__anillo" style={{ ['--i' as string]: n }}>
           <path d={contorno(C, C, R + 20, 1)} fill="#3E2B21" />
           <path d={contorno(C, C, R + 8, 2)} fill="#6B4A36" />
@@ -94,6 +107,14 @@ export function Tronco({ serie }: Props) {
             fill="#7A4A2A"
             opacity={0.55}
           />
+        </g>
+
+        <g className="tronco__cortes" aria-hidden="true" opacity={sel ? 0.2 : 1}>
+          {CORTES.map((f, j) => {
+            const x = C + f * (R - 6);
+            const h = Math.sqrt(Math.max(0, (R - 6) ** 2 - (f * (R - 6)) ** 2));
+            return <line key={f} x1={x} y1={C - h} x2={x} y2={C + h} pathLength={1} style={{ ['--j' as string]: j }} />;
+          })}
         </g>
 
         <g className="tronco__aparece">

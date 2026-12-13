@@ -2040,3 +2040,100 @@ a {
     transform: translate(-50%, calc(-100% - 36px));
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Portada: veta del fondo y corte de sierra                              */
+/* ---------------------------------------------------------------------- */
+
+/* El texto y la cabecera quedan sobre la veta, que se dibuja desde el tronco. */
+.cabecera {
+  position: relative;
+  z-index: 2;
+}
+
+.portada__titular,
+.portada__bajada,
+.portada__acciones,
+.portada__datos {
+  position: relative;
+  z-index: 1;
+}
+
+.tronco__veta {
+  pointer-events: none;
+  fill: none;
+  stroke: #cfe0d6;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.13;
+}
+
+.tronco__veta path {
+  vector-effect: non-scaling-stroke;
+}
+
+.tronco__veta-giro {
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+}
+
+.tronco--entrada .tronco__veta {
+  animation: veta-aparece 2.4s var(--ease) 0.9s both;
+}
+
+.tronco--entrada .tronco__veta-giro {
+  animation: veta-gira 4.5s var(--ease) 0.9s both;
+}
+
+@keyframes veta-aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes veta-gira {
+  from {
+    transform: rotate(-9deg);
+  }
+}
+
+.tronco__veta {
+  transform-box: view-box;
+  transform-origin: 320px 320px;
+}
+
+.tronco__cortes {
+  pointer-events: none;
+  stroke: #4a2f20;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.3s;
+}
+
+.tronco__cortes line {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  opacity: 0.6;
+}
+
+.tronco--entrada .tronco__cortes line {
+  animation: sierra 0.55s cubic-bezier(0.55, 0, 0.3, 1) both;
+  animation-delay: calc(2.3s + var(--j) * 0.14s);
+}
+
+@keyframes sierra {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.6;
+  }
+}
+
