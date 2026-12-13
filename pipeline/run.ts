@@ -85,7 +85,7 @@ for (const connector of selected) {
 }
 
 // Ordena el catálogo según el orden de los conectores y sus conjuntos.
-const order = ['aserrio_estructura', 'aserrio_especies', 'precios', 'exportaciones', 'indicadores'];
+const order = ['aserrio_estructura', 'aserrio_especies', 'precios', 'exportaciones', 'directorio_aserraderos', 'directorio_resumen', 'indicadores'];
 const datasets = [...entries.values()].sort(
   (a, b) => (order.indexOf(a.id) + 1 || 99) - (order.indexOf(b.id) + 1 || 99) || a.id.localeCompare(b.id),
 );

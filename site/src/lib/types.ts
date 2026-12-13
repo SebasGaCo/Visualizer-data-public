@@ -36,6 +36,17 @@ export interface ExportacionesData {
   destinos: Record<string, [string, number, number][]>;
 }
 
+export interface DirectorioData {
+  anio: number;
+  /** Rangos de producción anual (m³), de menor a mayor. */
+  rangos: string[];
+  regiones: { codigo: string; nombre: string }[];
+  /** [región, índice de rango, aserraderos, sociedades]. */
+  resumen: [string, number, number, number][];
+  /** [razón social, región, provincia, ciudad, índice de rango, especies]. */
+  empresas: [string, string, string, string, number, string][];
+}
+
 export interface MetaData {
   actualizado: string;
   conjuntos: {
@@ -50,4 +61,4 @@ export interface MetaData {
 
 export type Moneda = 'clp' | 'usd' | 'uf';
 export type Medida = 'volumen' | 'fob';
-export type Seccion = 'produccion' | 'precios' | 'exportaciones';
+export type Seccion = 'produccion' | 'precios' | 'exportaciones' | 'directorio';

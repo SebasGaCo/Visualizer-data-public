@@ -41,12 +41,15 @@ const ALIASES: Record<string, string> = {
   'l-b-ohiggins': '06',
   'del-l-b-ohiggins': '06',
   'libertador-general-bernardo-ohiggins': '06',
+  'libertador-bernardo-ohiggins': '06',
   'ohiggins': '06',
   'araucania': '09',
   'de-la-araucania': '09',
   'region-metropolitana': '13',
   'metropolitana-de-santiago': '13',
   'magallanes-y-antartica-chilena': '12',
+  'magallanes-y-de-la-antartica': '12',
+  'magallanes-y-de-la-antartica-chilena': '12',
   'aysen-del-general-carlos-ibanez-del-campo': '11',
 };
 

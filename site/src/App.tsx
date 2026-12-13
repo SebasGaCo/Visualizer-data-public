@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useData } from './lib/data.ts';
-import type { ExportacionesData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
+import type { DirectorioData, ExportacionesData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
 import { Portada } from './components/Portada.tsx';
 import { Produccion } from './components/Produccion.tsx';
 import { Precios } from './components/Precios.tsx';
 import { Exportaciones } from './components/Exportaciones.tsx';
 import { Descarga } from './components/Descarga.tsx';
+import { Directorio, type FiltroDirectorio } from './components/Directorio.tsx';
 
 function Cargando({ error }: { error: string | null }) {
   return <div className="cargando">{error ? `No se pudieron cargar los datos: ${error}` : 'Cargando datos…'}</div>;
@@ -15,6 +16,7 @@ export default function App() {
   const prod = useData<ProduccionData>('produccion.json');
   const precios = useData<PreciosData>('precios.json');
   const exp = useData<ExportacionesData>('exportaciones.json');
+  const dir = useData<DirectorioData>('directorio.json');
 
   const [seccion, setSeccion] = useState<Seccion>('produccion');
   const [vProd, setVProd] = useState<{ anio: number | null; region: string }>({ anio: null, region: '08' });
@@ -24,6 +26,8 @@ export default function App() {
     moneda: 'clp',
   });
   const [vExp, setVExp] = useState<{ medida: Medida; anio: number | null }>({ medida: 'volumen', anio: null });
+
+  const [vDir, setVDir] = useState<FiltroDirectorio>({ region: 'todas', rango: null, busqueda: '' });
 
   const anioProd = vProd.anio ?? prod.data?.anios.at(-1) ?? 2025;
   const anioExp = vExp.anio ?? exp.data?.anual.at(-1)?.anio ?? 2025;
@@ -73,12 +77,25 @@ export default function App() {
         ) : (
           <Cargando error={exp.error} />
         )}
+        {dir.data ? (
+          <Directorio
+            data={dir.data}
+            {...vDir}
+            onCambio={(c) => {
+              setSeccion('directorio');
+              setVDir((v) => ({ ...v, ...c }));
+            }}
+          />
+        ) : (
+          <Cargando error={dir.error} />
+        )}
         <Descarga
           vista={{
             seccion,
             produccion: { anio: anioProd, region: vProd.region },
             precios: vPrecios,
             exportaciones: { anio: anioExp },
+            directorio: vDir,
           }}
         />
       </main>

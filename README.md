@@ -16,6 +16,8 @@ Todos están en [`data/`](data/). El catálogo completo, con la descripción de 
 | `aserrio_especies` | Producción y consumo de trozos por especie, región, tipo y rango | Anual | 2006 → |
 | `precios` | Precios en CLP de trozos (aserrables, pulpables…), madera aserrada, dimensionada/cepillada y subproductos, por región, provincia, especie y punto de venta | Trimestral | 1990 → |
 | `exportaciones` | Volumen y valor FOB (USD) de madera aserrada, cepillada y trozos para aserrar, por producto, especie y país de destino | Mensual | 1980 → |
+| `directorio_aserraderos` | Aserraderos trabajando cuyo titular es una **sociedad**: razón social, región, provincia, ciudad, rango de producción anual, productos y especies (sin personas naturales ni datos de contacto) | Anual | Última edición |
+| `directorio_resumen` | Aserraderos del directorio por región y rango de producción, separando sociedades de otros titulares | Anual | Última edición |
 | `indicadores` | Dólar observado y UF, promedios mensuales (para convertir precios a USD o UF) | Mensual | 1990 → |
 
 ### Formatos
@@ -119,6 +121,10 @@ npm run build   # versión de producción en site/dist
 ```
 
 Se publica en Cloudflare Workers con archivos estáticos (configuración en `site/wrangler.jsonc`): directorio raíz `site`, comando de compilación `npm run build`, comando de despliegue `npx wrangler deploy` y variable `NODE_VERSION=24`.
+
+### Sobre el directorio de aserraderos
+
+Viene del [Directorio de la Industria Forestal Primaria](https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal) de INFOR, que autoriza su uso citando a INFOR como fuente y prohíbe su comercialización o uso publicitario. Aquí solo se publican por nombre los titulares con forma societaria declarada (S.A., SpA, Ltda., EIRL, etc.); el resto, en su mayoría personas naturales, se cuenta de forma agregada. No se republican direcciones, teléfonos, correos ni sitios web.
 
 ## Créditos de datos
 

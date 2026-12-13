@@ -1,13 +1,15 @@
 import { RAW_URL, REPO_URL, useData } from '../lib/data.ts';
 import { type Cell, descargar, toCsv, toJson } from '../lib/download.ts';
 import { fmtEntero, fmtFecha } from '../lib/format.ts';
-import type { ExportacionesData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
+import { etiquetaRango, type FiltroDirectorio, filtrarEmpresas } from './Directorio.tsx';
+import type { DirectorioData, ExportacionesData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
 
 export interface Vista {
   seccion: Seccion;
   produccion: { anio: number; region: string };
   precios: { producto: string; especie: string; moneda: Moneda };
   exportaciones: { anio: number };
+  directorio: FiltroDirectorio;
 }
 
 interface Tabla {
@@ -19,7 +21,38 @@ interface Tabla {
 
 const MONEDA = { clp: 'Pesos', usd: 'Dólares', uf: 'UF' } as const;
 
-function tablaVista(v: Vista, prod: ProduccionData | null, precios: PreciosData | null, exp: ExportacionesData | null): Tabla | null {
+function tablaVista(
+  v: Vista,
+  prod: ProduccionData | null,
+  precios: PreciosData | null,
+  exp: ExportacionesData | null,
+  dir: DirectorioData | null,
+): Tabla | null {
+  if (v.seccion === 'directorio' && dir) {
+    const f = v.directorio;
+    const region = dir.regiones.find((r) => r.codigo === f.region)?.nombre ?? 'Todas';
+    return {
+      nombre: `directorio-aserraderos-${dir.anio}`,
+      filtros: [
+        ['Sección', 'Directorio de aserraderos'],
+        ['Región', region],
+        ['Producción', f.rango === null ? 'Todos los rangos' : etiquetaRango(dir.rangos[f.rango] ?? '')],
+        ...(f.busqueda.trim() ? [['Búsqueda', f.busqueda.trim()] as [string, string]] : []),
+        ['Incluye', 'Solo sociedades, sin datos de contacto'],
+      ],
+      columnas: ['anio', 'razon_social', 'region_codigo', 'region', 'provincia', 'ciudad', 'produccion_rango_m3', 'especies'],
+      filas: filtrarEmpresas(dir, f).map(([nombre, reg, provincia, ciudad, r, especies]) => [
+        dir.anio,
+        nombre,
+        reg,
+        dir.regiones.find((x) => x.codigo === reg)?.nombre ?? '',
+        provincia,
+        ciudad,
+        dir.rangos[r] ?? '',
+        especies,
+      ]),
+    };
+  }
   if (v.seccion === 'produccion' && prod) {
     const region = prod.regiones.find((r) => r.codigo === v.produccion.region);
     return {
@@ -78,7 +111,8 @@ export function Descarga({ vista }: { vista: Vista }) {
   const { data: prod } = useData<ProduccionData>('produccion.json');
   const { data: precios } = useData<PreciosData>('precios.json');
   const { data: exp } = useData<ExportacionesData>('exportaciones.json');
-  const tabla = tablaVista(vista, prod, precios, exp);
+  const { data: dir } = useData<DirectorioData>('directorio.json');
+  const tabla = tablaVista(vista, prod, precios, exp, dir);
 
   return (
     <section id="datos" className="seccion seccion--oscura" aria-labelledby="datos-titulo">

@@ -379,6 +379,152 @@
       "updated": "2026-12-12T06:12:25.001Z"
     },
     {
+      "id": "directorio_aserraderos",
+      "title": "Directorio de aserraderos (sociedades)",
+      "description": "Aserraderos trabajando con titular con forma societaria, según la última edición del Directorio de la Industria Forestal Primaria de INFOR: región, provincia, ciudad, rango de producción anual, productos y especies. No incluye personas naturales ni datos de contacto.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Directorio de la Industria Forestal Primaria",
+        "url": "https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "directorio_aserraderos.csv",
+        "json": "directorio_aserraderos.json"
+      },
+      "rows": 407,
+      "coverage": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "columns": [
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año de la edición del directorio."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "provincia",
+          "type": "string",
+          "description": "Provincia."
+        },
+        {
+          "name": "ciudad",
+          "type": "string",
+          "description": "Ciudad o localidad."
+        },
+        {
+          "name": "razon_social",
+          "type": "string",
+          "description": "Razón social del titular, tal como la publica INFOR."
+        },
+        {
+          "name": "produccion_rango",
+          "type": "string",
+          "description": "Rango de producción anual informado por INFOR.",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "produccion_min",
+          "type": "integer",
+          "description": "Límite inferior del rango (0 si es \"menor a\").",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "produccion_max",
+          "type": "integer",
+          "description": "Límite superior del rango (vacío si es \"mayor a\").",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "productos",
+          "type": "string",
+          "description": "Productos elaborados."
+        },
+        {
+          "name": "especies",
+          "type": "string",
+          "description": "Especies utilizadas."
+        }
+      ],
+      "hash": "f23b321c13886582",
+      "updated": "2026-12-13T04:59:13.598Z"
+    },
+    {
+      "id": "directorio_resumen",
+      "title": "Aserraderos del directorio por región y rango de producción",
+      "description": "Conteo de aserraderos de la última edición del Directorio de la Industria Forestal Primaria de INFOR, por región y rango de producción, separando titulares con forma societaria de los demás (en su mayoría personas naturales).",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Directorio de la Industria Forestal Primaria",
+        "url": "https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "directorio_resumen.csv",
+        "json": "directorio_resumen.json"
+      },
+      "rows": 62,
+      "coverage": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "columns": [
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año de la edición del directorio."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "produccion_rango",
+          "type": "string",
+          "description": "Rango de producción anual.",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "produccion_min",
+          "type": "integer",
+          "description": "Límite inferior del rango.",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "aserraderos",
+          "type": "integer",
+          "description": "Total de aserraderos."
+        },
+        {
+          "name": "sociedades",
+          "type": "integer",
+          "description": "Aserraderos con titular con forma societaria."
+        },
+        {
+          "name": "otros_titulares",
+          "type": "integer",
+          "description": "Aserraderos sin forma societaria declarada (en su mayoría personas naturales)."
+        }
+      ],
+      "hash": "6aae59e5f46eb74a",
+      "updated": "2026-12-13T04:59:13.601Z"
+    },
+    {
       "id": "indicadores",
       "title": "Dólar observado y UF (promedios mensuales)",
       "description": "Promedio mensual del dólar observado y de la UF en pesos chilenos, para convertir precios a USD o UF.",

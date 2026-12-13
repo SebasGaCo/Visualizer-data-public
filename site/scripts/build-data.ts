@@ -189,6 +189,29 @@ write('exportaciones.json', {
 });
 
 // ---------------------------------------------------------------------------
+// Directorio de aserraderos (solo sociedades por nombre; el resto, agregado)
+// ---------------------------------------------------------------------------
+const ORDEN_REGIONES = ['05', '13', '06', '07', '16', '08', '09', '14', '10', '11', '12'];
+const resumen = load('directorio_resumen.json');
+const empresasDir = load('directorio_aserraderos.json');
+const rangos = [...new Map(resumen.map((r) => [String(r.produccion_rango), num(r.produccion_min)])).entries()]
+  .sort((a, b) => a[1] - b[1])
+  .map(([nombre]) => nombre);
+const idxRango = (r: Row[string]) => rangos.indexOf(String(r));
+const regionesDir = [...new Map(resumen.map((r) => [String(r.region_codigo), String(r.region)])).entries()]
+  .sort(([a], [b]) => (ORDEN_REGIONES.indexOf(a) + 1 || 99) - (ORDEN_REGIONES.indexOf(b) + 1 || 99))
+  .map(([codigo, nombre]) => ({ codigo, nombre }));
+write('directorio.json', {
+  anio: num(resumen[0]?.anio ?? null),
+  rangos,
+  regiones: regionesDir,
+  resumen: resumen.map((r) => [String(r.region_codigo), idxRango(r.produccion_rango), num(r.aserraderos), num(r.sociedades)]),
+  empresas: empresasDir
+    .map((r) => [String(r.razon_social), String(r.region_codigo), r.provincia ?? '', r.ciudad ?? '', idxRango(r.produccion_rango), r.especies ?? ''])
+    .sort((a, b) => Number(b[4]) - Number(a[4]) || String(a[0]).localeCompare(String(b[0]), 'es')),
+});
+
+// ---------------------------------------------------------------------------
 // Metadatos de los conjuntos completos
 // ---------------------------------------------------------------------------
 const catalog = JSON.parse(readFileSync(join(dataDir, 'catalog.json'), 'utf8')) as {

@@ -8,6 +8,7 @@ const ENLACES = [
   ['#produccion', 'Producción'],
   ['#precios', 'Precios'],
   ['#exportaciones', 'Exportaciones'],
+  ['#directorio', 'Directorio'],
   ['#datos', 'Datos'],
 ] as const;
 

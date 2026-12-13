@@ -1514,3 +1514,275 @@ a {
     order: 2;
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Directorio                                                             */
+/* ---------------------------------------------------------------------- */
+
+.directorio__controles {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 420px);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.directorio__controles .etiqueta {
+  margin-bottom: 8px;
+}
+
+.campo {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  color: var(--tinta);
+}
+
+.campo::placeholder {
+  color: var(--tinta-clara);
+}
+
+.campo:focus-visible,
+.selector select:focus-visible {
+  outline: 2px solid var(--tiza);
+  outline-offset: 2px;
+}
+
+.directorio__cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: start;
+  margin-top: 48px;
+}
+
+/* Pila de tablas: una tabla por rango de producción. */
+.pila {
+  position: sticky;
+  top: 24px;
+}
+
+.pila__lista {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pila__tabla {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr) 76px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 7px 0;
+  border: 0;
+  border-bottom: 1px solid var(--neblina-oscura);
+  background: none;
+  font: inherit;
+  color: var(--tinta);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pila__tabla:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.pila__tabla:focus-visible {
+  outline: 2px solid var(--tiza);
+  outline-offset: 2px;
+}
+
+.pila__rango {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pila__madera {
+  display: block;
+  height: 20px;
+}
+
+.pila__barra {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  /* Personas naturales y otros: tabla en bruto, con rayado. */
+  background: repeating-linear-gradient(-45deg, var(--albura-clara) 0 3px, #f7ead6 3px 6px);
+  box-shadow: inset 0 0 0 1px rgba(154, 74, 46, 0.25);
+  transition: width 0.5s var(--ease);
+}
+
+.pila__sociedades {
+  position: absolute;
+  inset: 0 auto 0 0;
+  /* Sociedades: tabla cepillada, con vetas. */
+  background:
+    repeating-linear-gradient(180deg, transparent 0 5px, rgba(154, 74, 46, 0.22) 5px 6px, transparent 6px 9px),
+    var(--madera-media);
+  transition: width 0.5s var(--ease);
+}
+
+.pila__tabla:hover .pila__barra {
+  box-shadow: inset 0 0 0 1px var(--duramen);
+}
+
+.pila__tabla[aria-pressed='true'] .pila__rango {
+  font-weight: 700;
+}
+
+.pila__tabla[aria-pressed='true'] .pila__barra {
+  box-shadow: 0 0 0 2px var(--tiza);
+}
+
+.pila__cifra {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-suave);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.pila__leyenda {
+  margin-top: 16px;
+}
+
+.pila__muestra {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(-45deg, var(--albura-clara) 0 3px, #f7ead6 3px 6px);
+  box-shadow: inset 0 0 0 1px rgba(154, 74, 46, 0.25);
+}
+
+.pila__muestra--sociedad {
+  background: var(--madera-media);
+  box-shadow: none;
+}
+
+.empresas__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--tinta);
+}
+
+.empresas__limpiar {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--duramen);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.empresas__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empresa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  gap: 24px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.empresa__nombre {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.empresa__lugar {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.empresa__datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  row-gap: 4px;
+  align-items: center;
+  font-size: 13px;
+}
+
+/* Escala de diez peldaños: cuántos rangos de producción alcanza. */
+.empresa__escala {
+  display: flex;
+  gap: 2px;
+}
+
+.empresa__escala i {
+  display: block;
+  width: 5px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--neblina-oscura);
+}
+
+.empresa__escala i.lleno {
+  background: var(--madera-media);
+}
+
+.empresa__rango {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.empresa__especies {
+  grid-column: 1 / -1;
+  color: var(--tinta-suave);
+}
+
+.empresas__mas {
+  margin-top: 24px;
+}
+
+.directorio__nota {
+  max-width: 62em;
+  margin-top: 48px;
+}
+
+.directorio__nota a {
+  color: var(--duramen);
+}
+
+@media (max-width: 900px) {
+  .directorio__controles,
+  .directorio__cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .pila {
+    position: static;
+  }
+
+  .pila__tabla {
+    grid-template-columns: 132px minmax(0, 1fr) 60px;
+    gap: 10px;
+  }
+
+  .empresa {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

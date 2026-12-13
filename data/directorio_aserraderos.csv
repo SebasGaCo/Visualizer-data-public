@@ -1,0 +1,408 @@
+﻿anio,region_codigo,region,provincia,ciudad,razon_social,produccion_rango,produccion_min,produccion_max,productos,especies
+2026,05,Valparaíso,San Antonio,,Forestal Agrícola Fernández SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,San Antonio,Santo Domingo,Forestal Lotito y Cía. Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,San Antonio,Algarrobo,Green Wood SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,Valparaíso,Valparaíso,Julio Pacheco Pino Mad. EIRL,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,Valparaíso,Casablanca,Maderas MyM SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,Valparaíso,,Maderas y Aserradero NyP Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,Valparaíso,Valparaíso,Transp. y Serv. CH Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,05,Valparaíso,Valparaíso,Valparaíso,Zamora y Zamora Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cachapoal,Doñihue,Agr. y Forestal El Peumo Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,"Álamo, Pino radiata"
+2026,06,O'Higgins,Cardenal Caro,Alcones,Agroforestal Díaz Calderon SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Colchagua,Peralillo,AISA SpA,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Litueche,Aserradero CMN SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Aserradero Santa Rosa SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Colchagua,San Fernando,Barraca y Aserraderos Mella Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Colchagua,Santa Cruz,Barraca y Mad. Santibañez Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cachapoal,Pelequen,Com. Barahona e Hijo Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Álamo, Eucalyptus globulus"
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Comercial Álvarez SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cachapoal,San Vicente,Comercial San Vicente SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Álamo, Pino radiata"
+2026,06,O'Higgins,Cardenal Caro,Pichilemu,Dimasa S.A.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Pichilemu,Estructuras Metálicas Pedro Aroldo González EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Rinconada de Alcones,Forestal Alianza Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Litueche,Industria de Maderas Manantiales SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Pichilemu,Industrial Naguilan S.A.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Litueche,Los Pinos Maderas SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cachapoal,Doñihue,"Maderera, Agrícola y Comercial Acevedo Hermanos y Cía. Ltda.",1.001 - 3.000,1001,3000,Madera Aserrada,"Álamo, Pino radiata"
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Soc. Agr. Ganadera y Forestal Santa Rosa Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Soc. Com. Silva SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Soc. Com. y Forestal Musafor Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,,Soc. de Procesamiento de Maderas San Pablo Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Pichilemu,Soc. Forestal Ciruelos Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Soc. Forestal Yáñez y Clavijo,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Paredones,Soc. Ind. y Forestal Monte Verde Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Soc. Industrial Maderera RCV Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cachapoal,Las Cabras,Soc. Miranda e Hijos Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,06,O'Higgins,Cardenal Caro,Marchihue,Transportes Pagocal SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,3 Volcanes SpA,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Arnoldo Opazo y Cía. Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Aserradero Aracely Quiroz EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Aserradero JCH SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Aserradero Mabel SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cuyurranquill,Aserradero Móvil Daniel Leal Velozo EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Aserradero Rolando Villegas e Hijas Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Aserraderos Evach SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Aserraderos Foresco Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Aserraderos Mestre S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Com. Mad. Madetalca Ltda. (Planta Unihue),Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,Parral,Comercializadora Salgado Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Constructora Travesía SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,El Chivato de Núñez Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,El Pino Hermanos SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Empresa Forestal del Sur Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,Linares,Felipe Alfaro Maderas Rukan EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Álamo, Pino radiata"
+2026,07,Maule,Cauquenes,Cauquenes,Forestal Maderas Cerro El Padre Ltda.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Forestal Patricio Vega Chamorro EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Forestal Santa Blanca S.A. (Planta Constitución),50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,Longaví,Forestal Santa Blanca S.A. (Planta Longaví),50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Forestal Santa Loreto S.A.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,07,Maule,Curicó,Molina,Forestal Trongol Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Forestal y Agrícola Yukon Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Forestal y Maderera Pehuén Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Impregnadora El Pilar Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,San Javier,Ind. de la Madera Damián Fuentes Carrasco EIRL,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,San Javier,Ind. Madeex S.A.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Industria Maderera Prosperidad Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,07,Maule,Curicó,Licanten,Jose Guillermo Galarce Henríquez EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitucion,Juan Villar Espinoza SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Luis Escobar Núñez EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,San Clemente,Maderas Alcaino SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas Alegria Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas Arauco S.A. (Planta Viñales),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Maderas Becerra Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Maderas Escobar Valdés Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Maderas La Loma SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas La Rinconada SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Maderas Lara Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Maderas Lozano y Cía. Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,Villa Alegre,Maderas Luna SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas Martín Ltda.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas Morales Solorza EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Maderas San Gerardo SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderas Santa Elisa SpA (Planta Constitución),10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Maderas Santa Elisa SpA (Planta Maule),10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Maderas Tres Montes SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Maderas Valper SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderera Indalicio Núñez Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,,Maderera Loyola SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Putu,Maderera Segundo Espinoza Cáceres EIRL,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Maderera y Forestal los Alerces SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Mauricio Muñoz y Cía. Ltda.,200.001 - 300.000,200001,300000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Chovellen,Muñoz Orrego Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Nuevo Renacer SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Curepto,Osvaldo Carreño Maderas y Materiales de Construcción EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Reinaldo Carlos Villanueva de La Maza Barraca y Aserradero Móvil EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Pelluhue,Servicios Forestales Las Vertientes SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Soc. Aserradero Santa Ignacia y Cía Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Soc. Com. Aserraderos Hnos. Muñoz Campos Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,San Javier,Soc. Com. Mad. M y M SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,,Soc. Com. Maderas Hernández y Muñoz Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Soc. de Transp. y Aserradero Benjamín Muñoz Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Soc. For. Mad. y Transp. Espinoza Opazo Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Constitución,Soc. Isaul Bernal e Hijos SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Talca,Soc. Mad. Zanzana Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,Parral,Soc. Maderas Belén Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Soc. Maderera e Inversiones Somafa Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Linares,San Javier,Soc. Millahue SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Cauquenes,Cauquenes,Transportes Marambio y Marchant Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Empedrado,Víctor Bravo Guajardo Transp. Comer. de Maderas EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,07,Maule,Talca,Maule,Víctor Lara Salgado y Cía. Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Chiguayante,Agr. y Forestal Luis Alberto Oñate Vasey EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Mulchén,Agrícola y Forestal Bagaro Ltda. (Planta Masti-Gane),20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Talcahuano,Aravena Hnos. Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,ARMAC Construcción y Serv. SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los angeles,Aserbio SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Yumbel,Aserradero Araravena SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,,Aserradero Condeza y MD Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserradero de Maderas Ind. San Ignacio Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserradero Los Castaños Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Aserradero María Carmen Marcela Ortiz Fraile EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Hualqui,Aserradero Placilla SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserradero Poco a Poco Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserradero Promaest SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Nacimiento,Aserradero y Barraca Sago Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Contulmo,Aserradero y Central Maderera Aguayo Tapia Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Tomé,Aserradero y Serv. For. Menque Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Talcahuano,Aserraderos Duraben Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Los Álamos,Aserraderos Fábrica de Muebles Benedeto Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserraderos JCE S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Aserraderos Los Ángeles Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,"Álamo, Pino radiata"
+2026,08,Biobío,Concepción,Tomé,Aserraderos Manuel Augusto Almonacid Villegas EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Hualqui,Central Maderera SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,CMPC Maderas SpA (Planta Bucalemu),200.001 - 300.000,200001,300000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Mulchén,CMPC Maderas SpA (Planta Mulchen),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Nacimiento,CMPC Maderas SpA (Planta Nacimiento),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Yumbel,Com. Santa Filomena Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,,Comercial y Servicios Trinum SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los angeles,Comercializadora de Productos Forestales MyS SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Cabrero,Comercializadora Láminas de Maderas Chile Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Cabrero,Comercializadora Maderera La Colonia SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Compañía Maderera del Bio Bio SpA,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Consorcio Maderero S.A. (Planta Coigue),5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Florida,Constructora López EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Cañete,D y D SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Cabrero,Diaz y Compañía Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Embalajes Standard Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Empresa de Producción Silvicultural Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Eucalyptus regnans
+2026,08,Biobío,Arauco,,Exprochile SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Contulmo,Fierro Aserradero Cristóbal Peña EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Focsar SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Curanilahue,Foraction Chili S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Forestal Aitue Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Santa Juana,Forestal Collicura Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Trupan,Forestal Trupan S.A.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Talcahuano,Huinca e Hijos Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Cabrero,Ind. Maderera Los Castaños Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Cabrero,Inmobiliaria Forestal e Inv. Savi Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los angeles,Inmobiliaria las Toscas SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Laminadora Los Ángeles S.A.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Maderas Arauco S.A. (Planta Horcones I),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Yumbel,Maderas Aravena SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,contulmo,Maderas Castagnoli Marquez SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Polcura,Maderas Cofré SPA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Concepción,Maderas El Laurel Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Angeles,Maderas LAE EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Maderas Las Palmeras SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Maderas Nobles Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Ciprés macrocarpa, Eucalyptus regnans, Otras exóticas, Pino oregón, Roble"
+2026,08,Biobío,Arauco,Los Álamos,Maderas Origen SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Maderas Rarinco S.A.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los angeles,Maderas Santa Cruz SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Maderas Unidas SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Concepción,Maderas y Materiales de Construcción Juan Carlos Fulgeri Barbieri EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,"Otras exóticas, Pino radiata"
+2026,08,Biobío,Biobío,Cabrero,Masisa S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Huepil,Monteverde S.A.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Hualqui,Packing Bio Bio SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Procesadora de Maderas Los Ángeles S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Productora y Comercializadora de Maderas Arauco Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Remanufactura de Maderas San Andrés SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Monte Águila,Soc. Com. Troncoso Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Los Álamos,Soc. Forestal Cerro Alto Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Cañete,Soc. Forestal y Aserraderos Galilea Zizak Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Soc. Juan Latsague Hickmann y Cía. Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Cañete,Soc. Miguel Chávez e hijos Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Monte Águila,Soc. Ricardo Rozas e Hijas Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Carampangue,Soc. Servicios Forestales D y C Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Santa Juana,Toledo Vilo SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Arauco,Transp. y Explotaciones Llico Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Biobío,Los Ángeles,Transportes Trinidad SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Hualqui,Transportes y Comercializadora Forestal Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Arauco,Los Álamos,V y V Elab. y Comer. de Madera Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,08,Biobío,Concepción,Santa Juana,Villagra y Cía. Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Pitrufquén,Abel Marchioni EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Nueva Imperial,Agr. Transp. y Maderas Carlos Neira Oporto EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Puerto Saavedra,"Agrícola, Com. y Maderera Butaco Ltda. (Aserr. 1)",Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Puerto Saavedra,"Agrícola, Com. y Maderera Butaco Ltda. (Aserr. 2)",Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Puerto Saavedra,"Agrícola, Com. y Maderera Butaco Ltda. (Aserr. 3)",Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Gorbea,Arriendo de Maquinarias Gorbea Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Teodoro smit,Aserradero Allipen SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Pillalelbun,Aserradero de Maderas Orlando Sáez Burgos EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,,Aserradero Imperial SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Angol,Aserradero Ismael Vera Quezada EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Teodoro Schmidt,Aserradero y Maderas Jota-O Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Lautaro,Aserraderos Arbolito SpA,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Aserraderos Blocks and Cutstock SpA,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Loncoche,Aserraderos Loncoche S.A.,100.001 - 200.000,100001,200000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Asesoría y Gestión Terra Cumbre Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Temuco,Barraca Janina Sandoval Gutiérrez EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Reinaco,Barraca y Mueblería Nahuelbuta Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino radiata"
+2026,09,La Araucanía,Cautín,Villarrica,Chodowiecki SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino oregón
+2026,09,La Araucanía,Cautín,Villarrica,Cía Maderera Doble R SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Purén,Com. y Forestal Serfor SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Comercializadora de Maderas Madesol SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,,Comercializadora de Maderas y Materiales de Construccion Dach SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Lautaro,Consorcio Maderero S.A. (Planta Lautaro 1),20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Lautaro,Consorcio Maderero S.A. (Planta Lautaro 2),20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Gorbea,Erich Jaime Jalabert Agr. y Transp. EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,,Ferretería Jonathan Nahuelpi EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Freire,Forestal Andes Ltda.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Traiguén,Forestal Camelio Ltda. (Planta Providencia),20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Forestal Erwin Erices EIRL,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Forestal Hecomar SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino oregón
+2026,09,La Araucanía,Cautín,Gorbea,Forestal Melinka Ltda.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Gorbea,Forestal Río Donguil SpA,Menor a 1.000,0,1000,Madera Aserrada,"Eucalyptus globulus, Pino oregón, Pino radiata, Roble"
+2026,09,La Araucanía,Malleco,Angol,Forestal San José Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Forestal Sebastían Durán Valenzuela EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Perquenco,Industrial Agrifor Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Lautaro,Industrial Glover SpA,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Lautaro,Industrial y Forestal Zipoforex Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Pitrufquén,Ingecon Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Maderas Ecoforest SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Maderas Flor del Lago Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,"Pino oregón, Pino radiata, Roble"
+2026,09,La Araucanía,Cautín,Pitrufquén,Maderas Hinz EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Maderas Los Balvoa SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Teodoro Schmidt,Maderas Pulil SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Labranza,Maderas Rengalil SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Maderas Tromen SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Maderas Villalobos SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Maderas y Aserradero Monsalve Oñate Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Raulí"
+2026,09,La Araucanía,Cautín,Villarrica,Maderas y Transportes San Andrés Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón, Pino radiata"
+2026,09,La Araucanía,Malleco,Curacautin,Maderasur Maderas y Muebles Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés de la cordillera, Coihue, Pino oregón, Pino radiata, Raulí, Roble"
+2026,09,La Araucanía,Cautín,Lautaro,Maderera del Este SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,,Maderera Manuel Mateluna Araya EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,,Maderera San Vicente Hugo Toro EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Gorbea,Milan Micic y Cía. Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Labranza,Mirada Nativa SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Villarrica,Muebles Romero y Cía. Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Gorbea,Red Maderas SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Rixon Breve e Hijos Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Cunco,Rodrigo Barra Sanhueza Maderera EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Curacautín,San Cristóbal y Cía. Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Roble
+2026,09,La Araucanía,Cautín,Villarrica,Soc. Aserradero Voipir Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,"Otras exóticas, Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Lautaro,Soc. Com. Maderera Árbol Chico Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Villarrica,Soc. Com. Maderera y Forestal RF Lumber Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Roble"
+2026,09,La Araucanía,Malleco,Quino,Soc. de Servicios J&O SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Freire,Soc. For. Agr. Com. e Industrial Fátima Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Freire,Soc. For. e Industrial y Comercial San José Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Toltén,Soc. Forestal Collico Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Malleco,Curacautín,Soc. Forestal Curacautín Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,09,La Araucanía,Cautín,Toltén,Soc. Forestal Ind. y Const. Jikor Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Temuco,Soc. Forestal Los Cohuihues Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Malleco,Angol,Soc. Forestal Los Litres Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Vilcún,Soc. Forestal y Comercial El Nevado Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata, Raulí"
+2026,09,La Araucanía,Cautín,Gorbea,Soc. Inv. y Forestal Los Maquis SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Hualpin,Soc. Maderera Antifil Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,09,La Araucanía,Cautín,Lautaro,Sofomad SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,,Aserradero Gallardo SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Frutillar,Aserradero Jaime Hofmann Oyarzún EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Llanquihue,Calbuco,Aserradero y Comercial Luis Fritzche Subiabre EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Puerto Montt,Aserradero y Ferreteria Alyson SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Frutillar,Aserradero y Maderas Soto SpA,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón, Pino radiata"
+2026,10,Los Lagos,Llanquihue,Calbuco,Aserraderos 3 V SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Osorno,Riachuelo,Aserraderos Riachuelo SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Frutillar,Aserraderos San Francisco Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Chiloé,Dalcahue,Barraca de Maderas y Forestal Urkupiña Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Canelo, Coihue, Pino radiata, Tepa"
+2026,10,Los Lagos,Llanquihue,Puerto Varas,Comercial Manantial Puerto Varas SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Osorno,Río Negro,Comercial Manantial SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Comercializadora de Madera Express Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino oregón
+2026,10,Los Lagos,Osorno,,Inversiones y Servicios San Pablo S.A.,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Llanquihue,Puerto Varas,Jarandkrause Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Chiloé,Ancud,Maderas Bosque Nativo SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Maderas de Exportación DOS S.A.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Maderas del Sur Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,,Maderas el Zorzal SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Calbuco,Maderas M y R Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Maderas Madegol Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Llanquihue,Panitao Alto,Maderas V y G SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Puerto Varas,Maderas Vargas Alveal SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Frutillar,Maderas Wangulen SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Chiloé,Ancud,Maderera Alessandro Castoldi EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Canelo, Coihue, Mañío, Tepa, Ulmo"
+2026,10,Los Lagos,Llanquihue,Puerto Montt,Maderera Mancilla SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,,Maderera y Servicios Bellavista SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Llanquihue,Puerto Montt,Madesant SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Mireya Bracho Igor EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Osorno,Corte Alto,Roberto Ludwig Schilling Distribuidora de Maderas EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Sequoia"
+2026,10,Los Lagos,Llanquihue,Frutillar,Servitrans SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Fresia,Soc. Aserradero Fresia Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Osorno,Osorno,Soc. Castillo y Castillo Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Entre Lagos,Soc. Com. Forestal Los Pinos Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Llanquihue,Frutillar,Soc. Com. Maderas y Servicios Newen Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,10,Los Lagos,Osorno,Osorno,Soc. Maderera Gálvez y Di Genova Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Ciprés macrocarpa, Coihue, Pino radiata, Roble"
+2026,10,Los Lagos,Llanquihue,Puerto Montt,Soc. Madereras Retel Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,10,Los Lagos,Osorno,Osorno,Soc. Transportes S y P Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Álamo, Pino radiata"
+2026,11,Aysén,Coyhaique,Coyhaique,Aserradero Manuel Torres SpA,Menor a 1.000,0,1000,Madera Aserrada,"Lenga, Pino contorta, Pino oregón, Pino ponderosa"
+2026,11,Aysén,Capitán Prat,Cochrane,Cooperativa Campesina Agrícola y Ganadera Multiactiva Rural Productores,Menor a 1.000,0,1000,Madera Aserrada,"Lenga, Pino ponderosa"
+2026,11,Aysén,Coyhaique,Coyhaique,Corporación Nacional Forestal (Coyhaique),Menor a 1.000,0,1000,Madera Aserrada,"Pino contorta, Pino oregón, Pino ponderosa, Pino silvestre"
+2026,11,Aysén,Aysén,Mañihuales,Corporación Nacional Forestal (Manihuales),Menor a 1.000,0,1000,Madera Aserrada,Pino oregón
+2026,11,Aysén,Coyhaique,Coyhaique,Forestal Queulat Ltda,1.001 - 3.000,1001,3000,Madera Aserrada,Pino ponderosa
+2026,11,Aysén,Coyhaique,Coyhaique,Forestal Tehuelche S.A.,Menor a 1.000,0,1000,Madera Aserrada,"Coihue, Lenga"
+2026,11,Aysén,Coyhaique,Coyhaique,Maderas JV Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,11,Aysén,Coyhaique,Coyhaique,Maderas San Cristobal Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Lenga, Pino oregón"
+2026,11,Aysén,Aysén,Puerto Aysén,Nova Forestal Maderera Los Chilcos Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino oregón
+2026,11,Aysén,Coyhaique,Coyhaique,Soc. Com. Forestal y Transp. MDC Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Lenga, Pino oregón"
+2026,12,Magallanes,Tierra del Fuego,Timaukel,Agrícola Cameron Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,12,Magallanes,Magallanes,Punta Arenas,Compraventa de Maderas y Leña Fernando Ojeda EIRL,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,12,Magallanes,Tierra del Fuego,Timaukel,Forestal Russfin Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Lenga
+2026,12,Magallanes,Magallanes,Punta Arenas,Forestal Tres Morros SpA,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,12,Magallanes,Magallanes,Isla Riesco,Maderas Rimagiano de Responsabilidad Limitada,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,12,Magallanes,Magallanes,Punta Arenas,Maderas San Vicente Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Lenga
+2026,12,Magallanes,Magallanes,Punta Arenas,Soc. Com. y Forestal Río Blanco Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,12,Magallanes,Última Esperanza,Natales,Transp. de Mad. y Aserradero Abel del Carmen Santana Pérez EIRL,Menor a 1.000,0,1000,Madera Aserrada,Lenga
+2026,14,Los Ríos,Valdivia,Mariquina,Agr. y Forestal Biarritz Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino oregón
+2026,14,Los Ríos,Ranco,Futrono,Agr. y Forestal Taquihue S.A.,1.001 - 3.000,1001,3000,Madera Aserrada,"Raulí, Roble"
+2026,14,Los Ríos,Valdivia,Los Lagos,"Agrícola, Forestal y Ganadera Pangal SpA",Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,San José de la Mariquina,Agroforestal Los Notros SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Lanco,Aserradero Antonio César López López EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,Crucero,Aserradero Don Luis SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,,Aserradero Nuevos Aires SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino oregón
+2026,14,Los Ríos,Valdivia,Los Lagos,Aserradero Serfotram SpA,1.001 - 3.000,1001,3000,Madera Aserrada,"Pino radiata, Roble"
+2026,14,Los Ríos,Ranco,Futrono,Aserradero y Aridos Pedro Bascuñan Fuentealba EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Coihue, Mañío, Tepa"
+2026,14,Los Ríos,Valdivia,Lanco,Aserraderos y Maderas Felipe Ignacio Aravena Fuentealba EIRL,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Ranco,,Basly SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Lanco,Casas Lanco Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Paillaco,Chile Home SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,Nilahue,Comercial Fuente y Fuentes SpA,Menor a 1.000,0,1000,Madera Aserrada,"Otras exóticas, Pino radiata"
+2026,14,Los Ríos,Valdivia,Valdivia,Comercial M y F Limitada,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Panguipulli,Comercial Maderas Calafquén SpA,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón"
+2026,14,Los Ríos,Ranco,La Union,EMaderas SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Lanco,Forestal Cudico SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino oregón
+2026,14,Los Ríos,Valdivia,Mariquina,Forestal Santa Blanca S.A. (Planta Mariquina),50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Mariquina,Forestal Victoria SpA,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,Llifen,Inversiones Arismol SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Valdivia,Inversiones Forestales y Madereras Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,,Inversiones Madereras Los Ríos y Los Lagos Ltda,Menor a 1.000,0,1000,Madera Aserrada,"Nativa, Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Mafil,Los Abedules SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Mariquina,Maderas Arauco S.A. (Planta Valdivia),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,Lago Ranco,Maderas Calcurrupe SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,La Unión,Maderas e Inversiones José Delgado Vásquez EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,"Nativa, Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Valdivia,Maderas F y R SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,La Unión,Maderas Guerra y Cía. Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,"Nativa, Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,,Maderas Isaias SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Ranco,,Maderas JMoreno SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Panguipulli,Maderas Marcelo Zúñiga López EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Panguipulli,Maderas Pirihueico S.A.,1.001 - 3.000,1001,3000,Madera Aserrada,"Coihue, Pino oregón, Raulí, Roble"
+2026,14,Los Ríos,Valdivia,Los Lagos,Maderas Tomeco Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Lanco,Maderas Transporte y Constructora Victor Huenumilla Lara EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,,Maderas Tres Ventanas SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Ranco,Futrono,Patagonia Timber SpA,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Coihue, Mañío, Pino oregón, Pino radiata, Roble"
+2026,14,Los Ríos,Valdivia,Lanco,R y M Colpo Maderas SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino oregón
+2026,14,Los Ríos,Valdivia,Mariquina,Soc. Agr. y Forestal Lago Caburga Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Los Lagos,Soc. Aserraderos Quinchilca Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Paillaco,Soc. Constructora e Inmobiliaria Pichiquema Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Ciprés macrocarpa, Pino oregón, Pino radiata, Roble"
+2026,14,Los Ríos,Valdivia,Valdivia,Soc. de Maderas Flores Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Mariquina,Soc. Llancaman SpA,5.001 - 10.000,5001,10000,Madera Aserrada,"Álamo, Pino radiata"
+2026,14,Los Ríos,Ranco,Curriñe,Soc. Maderas Jaramillo SpA,Menor a 1.000,0,1000,Madera Aserrada,Roble
+2026,14,Los Ríos,Ranco,Futrono,Soc. Maderera del Ranco Ltda.,Menor a 1.000,0,1000,Madera Aserrada,"Coihue, Pino radiata, Roble"
+2026,14,Los Ríos,Valdivia,Los Lagos,Terciados y Elaboración de Maderas S.A.,10.001 - 20.000,10001,20000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,14,Los Ríos,Valdivia,Panguipulli,Transp. y Serv. Forestales Inzunza SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,14,Los Ríos,Valdivia,Los Lagos,Tres Crios SpA,Menor a 1.000,0,1000,Madera Aserrada,"Pino oregón, Pino radiata"
+2026,16,Ñuble,Diguillín,Chillán,Aserradero Alto Horizonte Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Quillón,Aserradero Karen Fuentes Poblete EIRL,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillán,Aserradero Like Wood Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillán Viejo,Aserradero San Joaquín S.A.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,,Aserradero Santa Isabel Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Portezuelo,Aserradero y Barraca Barrientos SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Yungay,Aserraderos Jorge Valdebenito Ftiz SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San nicolas,Aserraderos y Servicios de Cosecha Forestal San Diego SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillán,Barraca Rodrigo Fonseca Fernández EIRL,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Fabián,Bella González Valverde y Cía. Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Quirihue,Chamdper Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Quirihue,Com. de Maderas Impregnadas Concon Ltda.,20.001 - 50.000,20001,50000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,Coihueco,Com. Forestal y trans. Cesar Casas Cordero EIRL,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Trehuaco,Comer. y Forestal Lahui Lahui Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Trehuaco,Comercial Guivar Ltda.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillan,Comercial Rumel SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,,Contructora y Aserradero Saba SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Coelemu,Forestal León Ltda. (Planta Coelemu),50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,,Forestal Los Montes SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Quirihue,Forestal Maderera Narciso Gavilán Muñoz EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Guarilihue,Forestal V y V Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Ránquil,Forestal y Aserradero Leonera Ltda.,50.001 - 100.000,50001,100000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Carlos,Gómez y Gómez Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Coelemu,Gutiérrez Godoy y Cía. Ltda.,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Nicolás,Ind. Forestal y Serv. Madereros S.A.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino oregón
+2026,16,Ñuble,Diguillín,Chillán,Ind. Maderera Wood S.A.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Coelemu,M & B Ingeniería SpA,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Yungay,Maderas Arauco S.A. (Planta Cholguan),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Nueva Aldea,Maderas Arauco S.A. (Planta Nueva Aldea),Mayor a 300.000,300001,,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,,Maderas Carrera SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillan,Maderas Iván Arriagada Acuña EIRL,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,Coihueco,Sergio Riquelme Canto Maderera EIRL,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillan,"Soc, Comercial El Nogal SpA",Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Itata,Quirihue,Soc. Com. Bustos Espinoza Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Carlos,Soc. Forestal Agr. y Ganadera Recinto Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Nicolas,Soc. Maderas ESAM Ltda.,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San Nicolás,Soc. Maderera Alto Lonquén Ltda.,10.001 - 20.000,10001,20000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,Coihueco,Soc. Maderera El Maitén Ltda.,1.001 - 3.000,1001,3000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Yungay,Soc. Roca Ltda.,3.001 - 5.000,3001,5000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Diguillín,Chillan,Vasco Aserradero SpA,Menor a 1.000,0,1000,Madera Aserrada,Pino radiata
+2026,16,Ñuble,Punilla,San nicolas,Wood Carfu SpA,5.001 - 10.000,5001,10000,Madera Aserrada,Pino radiata
