@@ -3,6 +3,7 @@ import { RAW_URL, REPO_URL, useData } from '../lib/data.ts';
 import { type Cell, descargar, toCsv, toJson } from '../lib/download.ts';
 import { fmtEntero, fmtFecha } from '../lib/format.ts';
 import { type FiltroFsc, filtrarFsc } from './Certificaciones.tsx';
+import { aniosPrecios } from './Precios.tsx';
 import { etiquetaRango, type FiltroDirectorio, filtrarEmpresas } from './Directorio.tsx';
 import type { DirectorioData, ExportacionesData, FscData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
 
@@ -12,7 +13,7 @@ const LEGAL_URL = 'https://legal.docadunelabs.cl/aserrio';
 export interface Vista {
   seccion: Seccion;
   produccion: { anio: number; region: string };
-  precios: { producto: string; especie: string; moneda: Moneda };
+  precios: { producto: string; especie: string; moneda: Moneda; anio: number | null };
   exportaciones: { anio: number };
   directorio: FiltroDirectorio;
   certificaciones: FiltroFsc;
@@ -136,16 +137,17 @@ function tablaVista(
     };
   }
   if (v.seccion === 'precios' && precios) {
-    const { producto, especie, moneda } = v.precios;
+    const { producto, especie, moneda, anio } = v.precios;
     const nombreEspecie = precios.especies.find((e) => e.id === especie)?.nombre ?? especie;
-    const serie = precios.series[`${producto}|${especie}`] ?? [];
+    const serie = (precios.series[`${producto}|${especie}`] ?? []).filter(([p]) => anio === null || p.startsWith(`${anio}-`));
     return {
-      nombre: `precios-${producto}-${especie}-${moneda}`.toLowerCase().replace(/\s+/g, '-'),
+      nombre: `precios-${producto}-${especie}-${moneda}${anio !== null ? `-${anio}` : ''}`.toLowerCase().replace(/\s+/g, '-'),
       filtros: [
         ['Sección', 'Precios'],
         ['Producto', producto],
         ['Especie', nombreEspecie],
         ['Moneda', MONEDA[moneda]],
+        ['Periodo', anio === null ? 'Toda la serie' : String(anio)],
       ],
       columnas: ['periodo', 'producto', 'especie', 'moneda', 'precio_por_m3'],
       filas: serie.flatMap(([p, clp]) => {
@@ -202,6 +204,15 @@ export function Descarga({ vista, cambios }: { vista: Vista; cambios: CambiosVis
       />
     );
     campos['Especie'] = <Lista id="vista-especie" valor={especie} opciones={disponibles.map((e) => [e.id, e.nombre] as [string, string])} onCambio={(e) => cambios.precios({ especie: e })} />;
+    const conDatos = new Set((precios.series[`${producto}|${especie}`] ?? []).map(([p]) => Number(p.slice(0, 4))));
+    campos['Periodo'] = (
+      <Lista
+        id="vista-periodo"
+        valor={vista.precios.anio ?? 'todos'}
+        opciones={[['todos', 'Toda la serie'] as [number | 'todos', string], ...aniosPrecios(precios).map((a) => [a, conDatos.has(a) ? String(a) : `${a} (sin datos)`] as [number | 'todos', string])]}
+        onCambio={(a) => cambios.precios({ anio: a === 'todos' ? null : a })}
+      />
+    );
     campos['Moneda'] = <Lista id="vista-moneda" valor={moneda} opciones={Object.entries(MONEDA) as [Moneda, string][]} onCambio={(m) => cambios.precios({ moneda: m })} />;
   }
   if (vista.seccion === 'exportaciones' && exp) {

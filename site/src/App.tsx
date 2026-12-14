@@ -24,10 +24,11 @@ export default function App() {
 
   const [seccion, setSeccion] = useState<Seccion>('produccion');
   const [vProd, setVProd] = useState<{ anio: number | null; region: string }>({ anio: null, region: '08' });
-  const [vPrecios, setVPrecios] = useState<{ producto: string; especie: string; moneda: Moneda }>({
+  const [vPrecios, setVPrecios] = useState<{ producto: string; especie: string; moneda: Moneda; anio: number | null }>({
     producto: 'Trozos para aserrar',
     especie: 'pino',
     moneda: 'clp',
+    anio: null,
   });
   const [vExp, setVExp] = useState<{ medida: Medida; anio: number | null }>({ medida: 'volumen', anio: null });
 
