@@ -4,23 +4,12 @@ import { fmtEntero } from '../lib/format.ts';
 import type { DirectorioData, FscData } from '../lib/types.ts';
 import { grupoFsc } from './Certificaciones.tsx';
 import { etiquetaRango } from './Directorio.tsx';
+import { enumerar, nombreBase } from '../lib/empresas.ts';
 
 const DIRECTORIO_INFOR = 'https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal';
 
-/** Razón social sin el nombre de la planta. */
-export const nombreBase = (razon: string) => razon.replace(/\s*\([^)]*\)\s*$/, '').trim();
-
 /** Nombre de la planta entre paréntesis, si lo hay: "CMPC Maderas SpA (Planta Mulchen)" → "Planta Mulchen". */
 const nombrePlanta = (razon: string) => razon.match(/\(([^)]*)\)\s*$/)?.[1] ?? '';
-
-/** Identificador de la empresa para el enlace: "Aserraderos JCE S.A." → "aserraderos-jce-s-a". */
-export const slugEmpresa = (nombre: string) =>
-  nombre
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 const PROCESOS: Record<string, string> = {
   Astillas: 'Madera picada en trozos pequeños, que se vende a plantas de celulosa y de tableros.',
@@ -31,8 +20,6 @@ const PROCESOS: Record<string, string> = {
 
 const rangoTexto = (r: string) => etiquetaRango(r).replace('m³', 'm³ al año');
 
-/** ["A", "B", "C"] → "A, B y C". */
-const enumerar = (xs: string[]) => (xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`);
 
 interface Props {
   empresa: string;
@@ -59,6 +46,15 @@ export function FichaEmpresa({ empresa, dir, fsc, onCerrar }: Props) {
   const totalPais = dir.resumen.reduce((s, f) => s + f[2], 0);
   const enSuRango = dir.resumen.filter(([, r]) => r === mayor).reduce((s, f) => s + f[2], 0);
   const porIndustria = procesos.reduce<Record<string, typeof procesos>>((acc, p) => ((acc[p[0]] ??= []).push(p), acc), {});
+
+  // Título de la pestaña mientras la ficha está abierta.
+  useEffect(() => {
+    const titulo = document.title;
+    document.title = `${empresa}: ficha de empresa | Aserrío Chile`;
+    return () => {
+      document.title = titulo;
+    };
+  }, [empresa]);
 
   // Foco, tecla Escape y página fija detrás del panel.
   useEffect(() => {

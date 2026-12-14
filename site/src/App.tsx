@@ -8,9 +8,8 @@ import { Exportaciones } from './components/Exportaciones.tsx';
 import { Descarga } from './components/Descarga.tsx';
 import { Directorio, type FiltroDirectorio } from './components/Directorio.tsx';
 import { Certificaciones, type FiltroFsc } from './components/Certificaciones.tsx';
-import { FichaEmpresa, nombreBase, slugEmpresa } from './components/FichaEmpresa.tsx';
-
-const PREFIJO_FICHA = '#empresa/';
+import { FichaEmpresa } from './components/FichaEmpresa.tsx';
+import { buscarEmpresa, nombreBase, PREFIJO_FICHA, rutaFicha, textoDeRuta, textoLegible } from './lib/empresas.ts';
 
 function Cargando({ error }: { error: string | null }) {
   return <div className="cargando">{error ? `No se pudieron cargar los datos: ${error}` : 'Cargando datos…'}</div>;
@@ -36,33 +35,54 @@ export default function App() {
 
   const [vFsc, setVFsc] = useState<FiltroFsc>('todas');
 
-  // Ficha de empresa abierta, sincronizada con la dirección (#empresa/nombre) para poder compartirla.
+  // Ficha de empresa abierta, sincronizada con la dirección (/empresa/nombre) para poder compartirla.
   const [ficha, setFicha] = useState<string | null>(null);
+  const fichaEnHistorial = useRef(false);
   useEffect(() => {
     if (!dir.data) return;
     const empresas = [...new Set(dir.data.empresas.map((e) => nombreBase(e[0])))];
     const leer = () => {
-      const h = decodeURIComponent(window.location.hash);
-      if (!h.startsWith(PREFIJO_FICHA)) fichaEnHistorial.current = false;
-      setFicha(h.startsWith(PREFIJO_FICHA) ? (empresas.find((e) => slugEmpresa(e) === h.slice(PREFIJO_FICHA.length)) ?? null) : null);
+      const texto = textoDeRuta(window.location.pathname, window.location.hash);
+      if (texto === null) {
+        fichaEnHistorial.current = false;
+        setFicha(null);
+        return;
+      }
+      const { empresa } = buscarEmpresa(texto, empresas);
+      if (empresa) {
+        // Deja la dirección en su forma canónica (también convierte los enlaces antiguos con #).
+        if (window.location.pathname + window.location.hash !== rutaFicha(empresa)) window.history.replaceState(null, '', rutaFicha(empresa));
+        setFicha(empresa);
+        return;
+      }
+      // Ninguna o varias coincidencias: se muestra el directorio con esa búsqueda.
+      window.history.replaceState(null, '', '/');
+      fichaEnHistorial.current = false;
+      setFicha(null);
+      setVDir({ region: 'todas', rango: null, busqueda: textoLegible(texto) });
+      setSeccion('directorio');
+      requestAnimationFrame(() => document.getElementById('directorio')?.scrollIntoView());
     };
     leer();
+    window.addEventListener('popstate', leer);
     window.addEventListener('hashchange', leer);
-    return () => window.removeEventListener('hashchange', leer);
+    return () => {
+      window.removeEventListener('popstate', leer);
+      window.removeEventListener('hashchange', leer);
+    };
   }, [dir.data]);
-  const fichaEnHistorial = useRef(false);
   const abrirFicha = useCallback((empresa: string) => {
-    if (fichaEnHistorial.current) window.history.replaceState(null, '', PREFIJO_FICHA + slugEmpresa(empresa));
-    else window.history.pushState(null, '', PREFIJO_FICHA + slugEmpresa(empresa));
+    if (fichaEnHistorial.current) window.history.replaceState(null, '', rutaFicha(empresa));
+    else window.history.pushState(null, '', rutaFicha(empresa));
     fichaEnHistorial.current = true;
     setFicha(empresa);
   }, []);
   const cerrarFicha = useCallback(() => {
     setFicha(null);
-    if (!window.location.hash.startsWith(PREFIJO_FICHA)) return;
-    // Si la abrimos desde la página, volver atrás deja el historial como estaba; si llegó por un enlace, solo se limpia la dirección.
+    if (!window.location.pathname.startsWith(PREFIJO_FICHA)) return;
+    // Si la abrimos desde la página, volver atrás deja el historial como estaba; si llegó por un enlace, se pasa a la portada.
     if (fichaEnHistorial.current) window.history.back();
-    else window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    else window.history.replaceState(null, '', '/' + window.location.search);
     fichaEnHistorial.current = false;
   }, []);
 
