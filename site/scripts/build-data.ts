@@ -209,6 +209,12 @@ write('directorio.json', {
   empresas: empresasDir
     .map((r) => [String(r.razon_social), String(r.region_codigo), r.provincia ?? '', r.ciudad ?? '', idxRango(r.produccion_rango), r.especies ?? ''])
     .sort((a, b) => Number(b[4]) - Number(a[4]) || String(a[0]).localeCompare(String(b[0]), 'es')),
+  // Otras plantas (astillas, postes, tableros) de cada empresa: { empresa: [industria, productos, región, ciudad, rango][] }.
+  procesos: load('directorio_otras_industrias.json').reduce<Record<string, [string, string, string, string, string][]>>((acc, r) => {
+    const e = String(r.empresa);
+    (acc[e] ??= []).push([String(r.industria), String(r.productos ?? ''), String(r.region ?? ''), String(r.ciudad ?? ''), String(r.produccion_rango ?? '')]);
+    return acc;
+  }, {}),
 });
 
 // ---------------------------------------------------------------------------

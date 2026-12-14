@@ -14,6 +14,8 @@ interface Props extends FiltroDirectorio {
   data: DirectorioData;
   fsc?: FscData | null;
   onCambio: (v: Partial<FiltroDirectorio>) => void;
+  /** Abre la ficha de una empresa (razón social sin planta). */
+  onAbrir?: (empresa: string) => void;
 }
 
 const PAGINA = 24;
@@ -41,7 +43,7 @@ export function filtrarEmpresas(data: DirectorioData, f: FiltroDirectorio) {
   );
 }
 
-export function Directorio({ data, fsc, region, rango, busqueda, onCambio }: Props) {
+export function Directorio({ data, fsc, region, rango, busqueda, onCambio, onAbrir }: Props) {
   const fscPorEmpresa = useMemo(() => new Map((fsc?.empresas ?? []).map((e) => [e[0], grupoFsc(e)])), [fsc]);
   const sello = (nombre: string) => fscPorEmpresa.get(nombre.replace(/\s*\(.*\)\s*$/, '').trim());
   const [visibles, setVisibles] = useState(PAGINA);
@@ -173,7 +175,13 @@ export function Directorio({ data, fsc, region, rango, busqueda, onCambio }: Pro
                 <li key={`${nombre}|${reg}|${ciudad}|${r}`} className="empresa">
                   <div>
                     <p className="empresa__nombre">
-                      {nombre}
+                      {onAbrir ? (
+                        <button type="button" className="empresa__abrir" onClick={() => onAbrir(nombre.replace(/\s*\([^)]*\)\s*$/, '').trim())}>
+                          {nombre}
+                        </button>
+                      ) : (
+                        nombre
+                      )}
                       {sello(nombre) === 'vigente' && (
                         <a className="empresa__fsc" href="#certificaciones" title="Certificado FSC vigente a su nombre">
                           FSC

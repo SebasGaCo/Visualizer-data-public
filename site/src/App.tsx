@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useData } from './lib/data.ts';
 import type { DirectorioData, ExportacionesData, FscData, Medida, Moneda, PreciosData, ProduccionData, Seccion } from './lib/types.ts';
 import { Portada } from './components/Portada.tsx';
@@ -8,6 +8,9 @@ import { Exportaciones } from './components/Exportaciones.tsx';
 import { Descarga } from './components/Descarga.tsx';
 import { Directorio, type FiltroDirectorio } from './components/Directorio.tsx';
 import { Certificaciones, type FiltroFsc } from './components/Certificaciones.tsx';
+import { FichaEmpresa, nombreBase, slugEmpresa } from './components/FichaEmpresa.tsx';
+
+const PREFIJO_FICHA = '#empresa/';
 
 function Cargando({ error }: { error: string | null }) {
   return <div className="cargando">{error ? `No se pudieron cargar los datos: ${error}` : 'Cargando datos…'}</div>;
@@ -32,6 +35,36 @@ export default function App() {
   const [vDir, setVDir] = useState<FiltroDirectorio>({ region: 'todas', rango: null, busqueda: '' });
 
   const [vFsc, setVFsc] = useState<FiltroFsc>('todas');
+
+  // Ficha de empresa abierta, sincronizada con la dirección (#empresa/nombre) para poder compartirla.
+  const [ficha, setFicha] = useState<string | null>(null);
+  useEffect(() => {
+    if (!dir.data) return;
+    const empresas = [...new Set(dir.data.empresas.map((e) => nombreBase(e[0])))];
+    const leer = () => {
+      const h = decodeURIComponent(window.location.hash);
+      if (!h.startsWith(PREFIJO_FICHA)) fichaEnHistorial.current = false;
+      setFicha(h.startsWith(PREFIJO_FICHA) ? (empresas.find((e) => slugEmpresa(e) === h.slice(PREFIJO_FICHA.length)) ?? null) : null);
+    };
+    leer();
+    window.addEventListener('hashchange', leer);
+    return () => window.removeEventListener('hashchange', leer);
+  }, [dir.data]);
+  const fichaEnHistorial = useRef(false);
+  const abrirFicha = useCallback((empresa: string) => {
+    if (fichaEnHistorial.current) window.history.replaceState(null, '', PREFIJO_FICHA + slugEmpresa(empresa));
+    else window.history.pushState(null, '', PREFIJO_FICHA + slugEmpresa(empresa));
+    fichaEnHistorial.current = true;
+    setFicha(empresa);
+  }, []);
+  const cerrarFicha = useCallback(() => {
+    setFicha(null);
+    if (!window.location.hash.startsWith(PREFIJO_FICHA)) return;
+    // Si la abrimos desde la página, volver atrás deja el historial como estaba; si llegó por un enlace, solo se limpia la dirección.
+    if (fichaEnHistorial.current) window.history.back();
+    else window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    fichaEnHistorial.current = false;
+  }, []);
 
   const anioProd = vProd.anio ?? prod.data?.anios.at(-1) ?? 2025;
   const anioExp = vExp.anio ?? exp.data?.anual.at(-1)?.anio ?? 2025;
@@ -99,6 +132,7 @@ export default function App() {
             data={dir.data}
             fsc={fsc.data}
             {...vDir}
+            onAbrir={abrirFicha}
             onCambio={cambiarDir}
           />
         ) : (
@@ -110,6 +144,7 @@ export default function App() {
             dir={dir.data}
             filtro={vFsc}
             onCambio={cambiarFsc}
+            onAbrir={abrirFicha}
           />
         ) : (
           <Cargando error={fsc.error ?? dir.error} />
@@ -133,6 +168,7 @@ export default function App() {
           }}
         />
       </main>
+      {ficha && dir.data && <FichaEmpresa empresa={ficha} dir={dir.data} fsc={fsc.data} onCerrar={cerrarFicha} />}
     </>
   );
 }

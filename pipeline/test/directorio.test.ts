@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { deflateRawSync } from 'node:zlib';
 import { describe, it } from 'node:test';
-import { esSociedad, parseRango } from '../sources/infor/directorio.ts';
+import { esSociedad, nombreBase, parseRango } from '../sources/infor/directorio.ts';
 import { readFirstSheet } from '../lib/xlsx.ts';
 
 describe('directorio', () => {
@@ -71,5 +71,14 @@ describe('xlsx', () => {
       ['REGIÓN', '', 'M & M'],
       ['Bíobío', '42'],
     ]);
+  });
+});
+
+describe('nombreBase', () => {
+  it('quita el nombre de la planta', () => {
+  assert.equal(nombreBase('CMPC Maderas SpA (Planta Mulchen)'), 'CMPC Maderas SpA');
+  assert.equal(nombreBase('Maderas Arauco S.A. (Planta Horcones I)'), 'Maderas Arauco S.A.');
+  assert.equal(nombreBase('Aserraderos JCE S.A.'), 'Aserraderos JCE S.A.');
+    assert.equal(nombreBase('  Forestal (Sur) Ltda.  '), 'Forestal (Sur) Ltda.');
   });
 });

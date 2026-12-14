@@ -10,6 +10,7 @@ interface Props {
   dir: DirectorioData;
   filtro: FiltroFsc;
   onCambio: (f: FiltroFsc) => void;
+  onAbrir?: (empresa: string) => void;
 }
 
 type Empresa = FscData['empresas'][number];
@@ -35,7 +36,7 @@ const ESTADO: Record<Exclude<FiltroFsc, 'todas'>, string> = {
 /** Fecha AAAA-MM-DD leída como día local (evita el corrimiento por zona horaria). */
 const fecha = (iso: string) => fmtFecha(`${iso}T12:00:00`);
 
-export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
+export function Certificaciones({ data, dir, filtro, onCambio, onAbrir }: Props) {
   const cuenta = (g: Exclude<FiltroFsc, 'todas'>) => data.empresas.filter((e) => grupoFsc(e) === g).length;
   const total = data.empresas.length;
   const vigentes = cuenta('vigente');
@@ -101,7 +102,15 @@ export function Certificaciones({ data, dir, filtro, onCambio }: Props) {
                   <li key={e[0]} className="fsc__fila">
                     <span className={`fsc__marca fsc__sello--${g}`} aria-hidden="true" />
                     <div>
-                      <p className="empresa__nombre">{e[0]}</p>
+                      <p className="empresa__nombre">
+                        {onAbrir ? (
+                          <button type="button" className="empresa__abrir" onClick={() => onAbrir(e[0])}>
+                            {e[0]}
+                          </button>
+                        ) : (
+                          e[0]
+                        )}
+                      </p>
                       <p className="empresa__lugar">
                         {e[6].map(nombreRegion).join(', ')}
                         {e[7] > 1 ? `, ${e[7]} plantas` : ''}

@@ -54,6 +54,30 @@ export const DIRECTORIO_SPEC: DatasetSpec = {
   ],
 };
 
+export const OTRAS_SPEC: DatasetSpec = {
+  id: 'directorio_otras_industrias',
+  title: 'Otras industrias de las sociedades aserradoras',
+  description:
+    'Plantas de astillas, postes y polines, tableros y chapas, y pulpa y papel de las mismas sociedades que figuran en el directorio de aserraderos, según la última edición del Directorio de la Industria Forestal Primaria de INFOR. Muestra qué otros procesos tiene cada empresa. No incluye personas naturales ni datos de contacto.',
+  source: DIRECTORIO_SOURCE,
+  frequency: 'anual',
+  key: ['anio', 'industria', 'region_codigo', 'razon_social', 'ciudad', 'produccion_rango', 'productos', 'especies'],
+  columns: [
+    { name: 'anio', type: 'integer', description: 'Año de la edición del directorio.' },
+    { name: 'industria', type: 'string', description: 'Industria según INFOR (Astillas, Postes y Polines, Tableros y Chapas, Pulpa y papel).' },
+    ...REGION_COLUMNS,
+    { name: 'provincia', type: 'string', description: 'Provincia.' },
+    { name: 'ciudad', type: 'string', description: 'Ciudad o localidad.' },
+    { name: 'razon_social', type: 'string', description: 'Razón social del titular, tal como la publica INFOR.' },
+    { name: 'empresa', type: 'string', description: 'Razón social sin el nombre de la planta, para cruzar con el directorio de aserraderos.' },
+    { name: 'produccion_rango', type: 'string', description: 'Rango de producción anual informado por INFOR.', unit: 'm3 ssc' },
+    { name: 'produccion_min', type: 'integer', description: 'Límite inferior del rango.', unit: 'm3 ssc' },
+    { name: 'produccion_max', type: 'integer', description: 'Límite superior del rango (vacío si es "mayor a").', unit: 'm3 ssc' },
+    { name: 'productos', type: 'string', description: 'Productos elaborados.' },
+    { name: 'especies', type: 'string', description: 'Especies utilizadas.' },
+  ],
+};
+
 export const RESUMEN_SPEC: DatasetSpec = {
   id: 'directorio_resumen',
   title: 'Aserraderos del directorio por región y rango de producción',
@@ -83,6 +107,11 @@ export function esSociedad(nombre: string): boolean {
     /[\s,.(](s\.?\s?a\.?|s\.?\s?p\.?\s?a\.?|ltda\.?|limitada|e\.?\s?i\.?\s?r\.?\s?l\.?|s\.?\s?r\.?\s?l\.?)[\s,.)]/.test(n) ||
     /[\s(](soc\.|sociedad|c[ií]a\.|compa[ñn][ií]a|cooperativa|corporaci[oó]n|fundaci[oó]n|asociaci[oó]n|comunidad|municipalidad|universidad|instituto)[\s,.)]/.test(n)
   );
+}
+
+/** Razón social sin el nombre de la planta: "CMPC Maderas SpA (Planta Mulchen)" → "CMPC Maderas SpA". */
+export function nombreBase(razon: string): string {
+  return razon.replace(/\s*\([^)]*\)\s*$/, '').trim();
 }
 
 /** Convierte "1.001 - 3.000", "Menor a 1.000" o "Mayor a 300.000" en límites numéricos. */
@@ -135,11 +164,33 @@ export async function fetchDirectorio(ctx: FetchContext): Promise<Dataset[]> {
   const warned = new Set<string>();
   const sociedades: Row[] = [];
   const conteo = new Map<string, Row>();
+  const otras: Row[] = [];
 
   for (const fila of filas.slice(inicio + 1)) {
-    if (cleanText(fila[c.industria]) !== 'Aserraderos') continue;
+    const industria = cleanText(fila[c.industria]);
     const razon = cleanText(fila[c.razon]);
-    if (!razon) continue;
+    if (!razon || !industria) continue;
+
+    if (industria !== 'Aserraderos') {
+      if (!esSociedad(razon)) continue;
+      const rangoOtra = cleanText(fila[c.produccion]) || null;
+      const limites = parseRango(rangoOtra ?? '');
+      otras.push({
+        anio,
+        industria,
+        ...regionFields(fila[c.region], ctx.warn, warned),
+        provincia: cleanText(fila[c.provincia]) || null,
+        ciudad: cleanText(fila[c.ciudad]) || null,
+        razon_social: razon,
+        empresa: nombreBase(razon),
+        produccion_rango: rangoOtra,
+        produccion_min: limites.min,
+        produccion_max: limites.max,
+        productos: cleanText(fila[c.productos]) || null,
+        especies: cleanText(fila[c.especies]) || null,
+      });
+      continue;
+    }
 
     const region = regionFields(fila[c.region], ctx.warn, warned);
     const rango = cleanText(fila[c.produccion]) || null;
@@ -179,8 +230,14 @@ export async function fetchDirectorio(ctx: FetchContext): Promise<Dataset[]> {
   const total = [...conteo.values()].reduce((s, r) => s + Number(r.aserraderos), 0);
   ctx.log(`  directorio: ${total} aserraderos, ${sociedades.length} sociedades publicadas por nombre`);
 
+  // Solo las otras plantas de empresas que también tienen aserradero.
+  const aserradoras = new Set(sociedades.map((s) => nombreBase(String(s.razon_social))));
+  const otrasDeAserradoras = otras.filter((o) => aserradoras.has(String(o.empresa)));
+  ctx.log(`  directorio: ${otrasDeAserradoras.length} plantas de otras industrias de sociedades aserradoras`);
+
   return [
     { spec: DIRECTORIO_SPEC, rows: sociedades },
+    { spec: OTRAS_SPEC, rows: otrasDeAserradoras },
     { spec: RESUMEN_SPEC, rows: [...conteo.values()] },
   ];
 }

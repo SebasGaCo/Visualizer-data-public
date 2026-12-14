@@ -2206,3 +2206,285 @@ a {
     margin-bottom: 0;
   }
 }
+
+/* ---------------------------------------------------------------------- */
+/* Ficha de empresa                                                       */
+/* ---------------------------------------------------------------------- */
+
+.empresa__abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--linea);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+
+.empresa__abrir:hover {
+  color: var(--duramen);
+  text-decoration-color: currentColor;
+}
+
+.empresa__abrir:focus-visible {
+  outline: 2px solid var(--duramen);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.ficha__capa {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.ficha__fondo {
+  position: absolute;
+  inset: 0;
+  background: rgb(9 22 18 / 0.55);
+  animation: aparece 0.3s var(--ease) both;
+}
+
+.ficha {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  background: var(--papel);
+  color: var(--tinta);
+  box-shadow: -12px 0 40px rgb(0 0 0 / 0.25);
+  animation: ficha-entra 0.4s var(--ease) both;
+}
+
+@keyframes ficha-entra {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+.ficha__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 16px 32px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.ficha__cabeza .etiqueta {
+  margin: 0;
+}
+
+.ficha__cerrar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.ficha__cerrar:hover {
+  background: var(--neblina);
+}
+
+.ficha__cerrar:focus-visible {
+  outline: 2px solid var(--duramen);
+}
+
+.ficha__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 28px 32px 40px;
+}
+
+.ficha__nombre {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ficha__resumen {
+  margin: 12px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+}
+
+.ficha__sellos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__sellos a {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--eucalipto);
+  border-radius: 999px;
+  font-size: 13px;
+  color: #2f6b61;
+  text-decoration: none;
+}
+
+.ficha__sellos a:hover {
+  background: var(--eucalipto-claro);
+}
+
+.ficha__bloque {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linea);
+}
+
+.ficha__bloque h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.ficha__cifra {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--duramen);
+}
+
+.ficha__texto {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+}
+
+.ficha__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__chips li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--neblina);
+  font-size: 14px;
+}
+
+.ficha__plantas {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__plantas li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.ficha__plantas li:last-child {
+  border-bottom: 0;
+}
+
+.ficha__planta {
+  margin: 0;
+  font-weight: 600;
+}
+
+.ficha__lugar {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.ficha__lugar strong {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.ficha__escala {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ficha__proceso + .ficha__proceso {
+  margin-top: 18px;
+}
+
+.ficha__proceso .ficha__plantas {
+  margin-top: 6px;
+}
+
+.ficha__acciones {
+  margin-top: 28px;
+}
+
+.ficha__copiar {
+  width: 100%;
+  border-color: var(--tinta-suave);
+  color: var(--tinta);
+}
+
+.ficha__copiar:hover {
+  border-color: var(--tinta);
+  background: var(--neblina);
+}
+
+.ficha__nota {
+  margin-top: 20px;
+}
+
+.ficha__nota a {
+  color: var(--duramen);
+}
+
+@media (max-width: 900px) {
+  .ficha {
+    width: 100%;
+    box-shadow: none;
+    animation-name: ficha-sube;
+  }
+
+  .ficha__cabeza {
+    padding: 10px 12px 10px 20px;
+  }
+
+  .ficha__cuerpo {
+    padding: 22px 20px 36px;
+  }
+
+  @keyframes ficha-sube {
+    from {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+}

@@ -525,6 +525,97 @@
       "updated": "2026-12-13T04:59:13.601Z"
     },
     {
+      "id": "directorio_otras_industrias",
+      "title": "Otras industrias de las sociedades aserradoras",
+      "description": "Plantas de astillas, postes y polines, tableros y chapas, y pulpa y papel de las mismas sociedades que figuran en el directorio de aserraderos, según la última edición del Directorio de la Industria Forestal Primaria de INFOR. Muestra qué otros procesos tiene cada empresa. No incluye personas naturales ni datos de contacto.",
+      "source": {
+        "name": "Instituto Forestal (INFOR) – Directorio de la Industria Forestal Primaria",
+        "url": "https://wef.infor.cl/index.php/publicaciones/boletines-estadisticos/directorio-industria-forestal"
+      },
+      "frequency": "anual",
+      "files": {
+        "csv": "directorio_otras_industrias.csv",
+        "json": "directorio_otras_industrias.json"
+      },
+      "rows": 167,
+      "coverage": {
+        "desde": "2026",
+        "hasta": "2026"
+      },
+      "columns": [
+        {
+          "name": "anio",
+          "type": "integer",
+          "description": "Año de la edición del directorio."
+        },
+        {
+          "name": "industria",
+          "type": "string",
+          "description": "Industria según INFOR (Astillas, Postes y Polines, Tableros y Chapas, Pulpa y papel)."
+        },
+        {
+          "name": "region_codigo",
+          "type": "string",
+          "description": "Código oficial de la región (CUT, dos dígitos)."
+        },
+        {
+          "name": "region",
+          "type": "string",
+          "description": "Nombre normalizado de la región."
+        },
+        {
+          "name": "provincia",
+          "type": "string",
+          "description": "Provincia."
+        },
+        {
+          "name": "ciudad",
+          "type": "string",
+          "description": "Ciudad o localidad."
+        },
+        {
+          "name": "razon_social",
+          "type": "string",
+          "description": "Razón social del titular, tal como la publica INFOR."
+        },
+        {
+          "name": "empresa",
+          "type": "string",
+          "description": "Razón social sin el nombre de la planta, para cruzar con el directorio de aserraderos."
+        },
+        {
+          "name": "produccion_rango",
+          "type": "string",
+          "description": "Rango de producción anual informado por INFOR.",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "produccion_min",
+          "type": "integer",
+          "description": "Límite inferior del rango.",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "produccion_max",
+          "type": "integer",
+          "description": "Límite superior del rango (vacío si es \"mayor a\").",
+          "unit": "m3 ssc"
+        },
+        {
+          "name": "productos",
+          "type": "string",
+          "description": "Productos elaborados."
+        },
+        {
+          "name": "especies",
+          "type": "string",
+          "description": "Especies utilizadas."
+        }
+      ],
+      "hash": "241dd9495e9c3f90",
+      "updated": "2026-12-14T04:36:59.953Z"
+    },
+    {
       "id": "certificaciones_fsc",
       "title": "Certificados FSC y PEFC de los aserraderos más grandes (revisión manual)",
       "description": "Estado del certificado FSC de cadena de custodia de las sociedades del directorio de INFOR con producción sobre 20.000 m³ al año, revisado a mano en el buscador oficial de FSC. Indica si el nombre del titular coincide exactamente o solo es similar. Incluye además el certificado PEFC (CERTFOR) vigente, revisado en el buscador de PEFC.",

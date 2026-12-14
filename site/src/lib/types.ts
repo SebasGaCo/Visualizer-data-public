@@ -45,6 +45,8 @@ export interface DirectorioData {
   resumen: [string, number, number, number][];
   /** [razón social, región, provincia, ciudad, índice de rango, especies]. */
   empresas: [string, string, string, string, number, string][];
+  /** Otras plantas de cada empresa (razón social sin planta): [industria, productos, región, ciudad, rango de producción]. */
+  procesos: Record<string, [string, string, string, string, string][]>;
 }
 
 export type EstadoFsc = 'Vigente' | 'Terminado' | 'No encontrado';
