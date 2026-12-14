@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { MAPA, MAPA_ALTO, MAPA_ANCHO, contorno, madera } from '../lib/geo.ts';
+import { MAPA, MAPA_ALTO, MAPA_ANCHO, contorno, radiata } from '../lib/geo.ts';
 import { fmtEntero, fmtMillones } from '../lib/format.ts';
 import type { AnioRegion, ProduccionData, RegionData } from '../lib/types.ts';
 import { Numero } from './Numero.tsx';
@@ -193,18 +193,18 @@ function Tocon({ x, y, escala, activo, semilla, onClick }: { x: number; y: numbe
   return (
     <g className="tocon" transform={`translate(${x} ${y})`} onClick={onClick} aria-hidden="true">
       <g className="tocon__escala" style={{ transform: `scale(${Math.max(escala, 0.0001)})` }}>
-        <path d={contorno(0, 0, R_MAX + 4, 0, fase, 1.8, 64)} fill="#4A3428" />
+        <path d={contorno(0, 0, R_MAX + 4, 0, fase, 1.8, 64)} fill="#4a3022" />
         {Array.from({ length: anillos }, (_, k) => {
           const i = anillos - k;
           const R = (R_MAX * i) / anillos, t = i / anillos;
           return (
             <g key={i}>
-              <path d={contorno(0, 0, R, i, fase, 1.8, 64)} fill={madera.tardia(t)} />
-              <path d={contorno(0, 0, R - (R_MAX / anillos) * 0.28, i, fase, 1.8, 64)} fill={madera.temprana(t)} />
+              <path d={contorno(0, 0, R, i, fase, 1.8, 64)} fill={radiata.tardia(t)} />
+              <path d={contorno(0, 0, R - (R_MAX / anillos) * 0.14, i, fase, 1.8, 64)} fill={radiata.temprana(t)} />
             </g>
           );
         })}
-        <circle r={3} fill="#7E4A27" />
+        <circle r={3} fill="#8E5E33" />
         {activo && <circle r={R_MAX + 9} className="tocon__seleccion" />}
       </g>
     </g>

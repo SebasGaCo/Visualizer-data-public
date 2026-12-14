@@ -118,10 +118,6 @@ export function mezcla(a: string, b: string, t: number): string {
   return '#' + A.map((v, i) => Math.round(v + (B[i]! - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
-export const madera = {
-  temprana: (t: number) => mezcla('#D49A62', '#F1D6AC', t),
-  tardia: (t: number) => mezcla('#A8693E', '#CC9A66', t),
-};
 
 /**
  * Pino radiata: madera clara color crema, más tostada en el duramen (centro) y
