@@ -138,3 +138,9 @@ FSC no publica su base de certificados como datos abiertos ni permite exportarla
 - mindicador.cl – dólar observado y UF, a partir de datos del Banco Central de Chile.
 
 Los datos pertenecen a sus respectivas fuentes. Este repositorio solo los descarga, normaliza y redistribuye citando su origen.
+
+## Licencia
+
+El código de este repositorio se publica bajo la [licencia MIT](LICENSE). La licencia cubre el código, no los datos: los datos de `data/` pertenecen a sus fuentes y su reutilización debe citarlas y respetar sus condiciones (ver [Créditos de datos](#créditos-de-datos)).
+
+Política de privacidad y aviso legal del sitio: [legal.docadunelabs.cl/aserrio](https://legal.docadunelabs.cl/aserrio/terminos/). Contacto: [contacto@docadunelabs.cl](mailto:contacto@docadunelabs.cl).

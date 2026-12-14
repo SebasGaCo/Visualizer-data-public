@@ -6,6 +6,9 @@ import { type FiltroFsc, filtrarFsc } from './Certificaciones.tsx';
 import { etiquetaRango, type FiltroDirectorio, filtrarEmpresas } from './Directorio.tsx';
 import type { DirectorioData, ExportacionesData, FscData, MetaData, Moneda, PreciosData, ProduccionData, Seccion } from '../lib/types.ts';
 
+/** Documentos legales del sitio, publicados en el repositorio legal de Docadune Labs. */
+const LEGAL_URL = 'https://legal.docadunelabs.cl/aserrio';
+
 export interface Vista {
   seccion: Seccion;
   produccion: { anio: number; region: string };
@@ -325,8 +328,8 @@ export function Descarga({ vista, cambios }: { vista: Vista; cambios: CambiosVis
           <div>
             <span className="marca">Aserrío Chile</span>
             <p>
-              Datos del Instituto Forestal (INFOR) y de mindicador.cl, normalizados con código abierto. Este es un proyecto independiente y no es una publicación
-              oficial.
+              Datos del Instituto Forestal (INFOR) y de mindicador.cl, normalizados con código abierto bajo licencia MIT. Este es un proyecto independiente de Docadune Labs y no es una
+              publicación oficial.
             </p>
           </div>
           <nav aria-label="Enlaces del proyecto">
@@ -336,6 +339,9 @@ export function Descarga({ vista, cambios }: { vista: Vista; cambios: CambiosVis
             <a href={REPO_URL} target="_blank" rel="noreferrer">
               Ver el código en GitHub
             </a>
+            <a href={`${LEGAL_URL}/privacidad/`}>Política de privacidad</a>
+            <a href={`${LEGAL_URL}/terminos/`}>Aviso legal y términos de uso</a>
+            <a href="mailto:contacto@docadunelabs.cl">contacto@docadunelabs.cl</a>
           </nav>
         </footer>
       </div>

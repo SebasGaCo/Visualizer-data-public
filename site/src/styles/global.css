@@ -1102,8 +1102,10 @@ a {
 }
 
 .pie nav {
-  display: flex;
-  gap: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  align-content: start;
+  gap: 12px 40px;
   font-size: 14px;
   font-weight: 500;
 }
@@ -1410,7 +1412,7 @@ a {
   }
 
   .pie nav {
-    display: grid;
+    grid-template-columns: 1fr;
     gap: 14px;
     margin-top: 28px;
   }

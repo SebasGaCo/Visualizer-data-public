@@ -2,6 +2,7 @@
   "name": "aserrio-chile-datos",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Pipeline de datos abiertos del sector aserrío chileno (INFOR): descarga, normalización y publicación en CSV/JSON.",
   "type": "module",
   "engines": {
