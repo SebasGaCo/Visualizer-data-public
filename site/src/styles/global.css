@@ -2118,3 +2118,91 @@ a {
     will-change: transform;
   }
 }
+
+/* Tarjeta "Tu vista actual": filtros editables sobre fondo oscuro. */
+.vista__ayuda {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--tinta-clara);
+}
+
+.vista dl {
+  align-items: center;
+}
+
+.vista__etiqueta label {
+  cursor: pointer;
+}
+
+.vista__campo {
+  position: relative;
+  display: block;
+}
+
+.vista__campo select,
+.vista__campo input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 34px 6px 12px;
+  border: 1px solid #3a5a50;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.04);
+  font: inherit;
+  font-weight: 600;
+  color: var(--papel);
+  appearance: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.vista__campo input {
+  padding-right: 12px;
+}
+
+.vista__campo input::placeholder {
+  font-weight: 400;
+  color: var(--tinta-clara);
+}
+
+.vista__campo select:hover,
+.vista__campo input:hover {
+  border-color: #5c8073;
+}
+
+.vista__campo select:focus-visible,
+.vista__campo input:focus-visible {
+  outline: 2px solid var(--albura);
+  outline-offset: 2px;
+}
+
+.vista__campo select option {
+  background: var(--pino-profundo);
+  color: var(--papel);
+}
+
+.vista__campo:has(select)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid var(--albura);
+  border-bottom: 1.6px solid var(--albura);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .vista dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .vista dd {
+    margin-bottom: 10px;
+  }
+
+  .vista dd:last-of-type {
+    margin-bottom: 0;
+  }
+}

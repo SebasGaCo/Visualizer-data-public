@@ -36,6 +36,28 @@ export default function App() {
   const anioProd = vProd.anio ?? prod.data?.anios.at(-1) ?? 2025;
   const anioExp = vExp.anio ?? exp.data?.anual.at(-1)?.anio ?? 2025;
 
+  // Cada cambio de filtro, venga de su sección o de la tarjeta de descarga, marca esa sección como la vista actual.
+  const cambiarProd = (c: { anio?: number; region?: string }) => {
+    setSeccion('produccion');
+    setVProd((v) => ({ anio: c.anio ?? v.anio ?? anioProd, region: c.region ?? v.region }));
+  };
+  const cambiarPrecios = (c: Partial<typeof vPrecios>) => {
+    setSeccion('precios');
+    setVPrecios((v) => ({ ...v, ...c }));
+  };
+  const cambiarExp = (c: { medida?: Medida; anio?: number }) => {
+    setSeccion('exportaciones');
+    setVExp((v) => ({ medida: c.medida ?? v.medida, anio: c.anio ?? v.anio }));
+  };
+  const cambiarDir = (c: Partial<FiltroDirectorio>) => {
+    setSeccion('directorio');
+    setVDir((v) => ({ ...v, ...c }));
+  };
+  const cambiarFsc = (f: FiltroFsc) => {
+    setSeccion('certificaciones');
+    setVFsc(f);
+  };
+
   return (
     <>
       <a className="visualmente-oculto" href="#produccion">
@@ -48,10 +70,7 @@ export default function App() {
             data={prod.data}
             anio={anioProd}
             region={vProd.region}
-            onCambio={(c) => {
-              setSeccion('produccion');
-              setVProd((v) => ({ anio: c.anio ?? v.anio ?? anioProd, region: c.region ?? v.region }));
-            }}
+            onCambio={cambiarProd}
           />
         ) : (
           <Cargando error={prod.error} />
@@ -60,10 +79,7 @@ export default function App() {
           <Precios
             data={precios.data}
             {...vPrecios}
-            onCambio={(c) => {
-              setSeccion('precios');
-              setVPrecios((v) => ({ ...v, ...c }));
-            }}
+            onCambio={cambiarPrecios}
           />
         ) : (
           <Cargando error={precios.error} />
@@ -73,10 +89,7 @@ export default function App() {
             data={exp.data}
             medida={vExp.medida}
             anio={anioExp}
-            onCambio={(c) => {
-              setSeccion('exportaciones');
-              setVExp((v) => ({ medida: c.medida ?? v.medida, anio: c.anio ?? v.anio }));
-            }}
+            onCambio={cambiarExp}
           />
         ) : (
           <Cargando error={exp.error} />
@@ -86,10 +99,7 @@ export default function App() {
             data={dir.data}
             fsc={fsc.data}
             {...vDir}
-            onCambio={(c) => {
-              setSeccion('directorio');
-              setVDir((v) => ({ ...v, ...c }));
-            }}
+            onCambio={cambiarDir}
           />
         ) : (
           <Cargando error={dir.error} />
@@ -99,10 +109,7 @@ export default function App() {
             data={fsc.data}
             dir={dir.data}
             filtro={vFsc}
-            onCambio={(f) => {
-              setSeccion('certificaciones');
-              setVFsc(f);
-            }}
+            onCambio={cambiarFsc}
           />
         ) : (
           <Cargando error={fsc.error ?? dir.error} />
@@ -115,6 +122,14 @@ export default function App() {
             exportaciones: { anio: anioExp },
             directorio: vDir,
             certificaciones: vFsc,
+          }}
+          cambios={{
+            seccion: setSeccion,
+            produccion: cambiarProd,
+            precios: cambiarPrecios,
+            exportaciones: cambiarExp,
+            directorio: cambiarDir,
+            certificaciones: cambiarFsc,
           }}
         />
       </main>
